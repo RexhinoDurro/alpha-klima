@@ -39,3 +39,19 @@ export const videos = {
     source: "https://www.pexels.com/video/a-modern-living-room-7533207/",
   },
 } satisfies Record<string, Video>;
+
+export type VideoKey = keyof typeof videos;
+
+/** Alpha Klima's own photos (Google Maps listing), with captions for the photo strip. */
+export const realPhotos: { src: string; caption: { sq: string; en: string } }[] = [
+  { src: "/photos/shop-front-day.webp", caption: { sq: "Dyqani në Rrugën Karl Gega", en: "The shop on Rruga Karl Gega" } },
+  { src: "/photos/mitsubishi-ln-red-white.webp", caption: { sq: "Mitsubishi Electric LN në showroom", en: "Mitsubishi Electric LN in the showroom" } },
+  { src: "/photos/installed-bedroom.webp", caption: { sq: "Montim në një dhomë gjumi", en: "Installed in a bedroom" } },
+  { src: "/photos/hisense-showroom.webp", caption: { sq: "Hisense në murin e showroom-it", en: "Hisense on the showroom wall" } },
+  { src: "/photos/shop-window-services.webp", caption: { sq: "Vitrina: shitje, montim, garanci 5 vjet", en: "The window: sales, installation, 5-year warranty" } },
+  { src: "/photos/delivery-mitsubishi-boxes.webp", caption: { sq: "Dërgesë para montimit", en: "Delivered before installation" } },
+  { src: "/photos/mitsubishi-kirigamine-zen.webp", caption: { sq: "Mitsubishi Electric Kirigamine Zen", en: "Mitsubishi Electric Kirigamine Zen" } },
+  { src: "/photos/outdoor-unit-mitsubishi.webp", caption: { sq: "Njësi e jashtme Mitsubishi Electric", en: "Mitsubishi Electric outdoor unit" } },
+  { src: "/photos/mitsubishi-showroom-track.webp", caption: { sq: "Showroom-i nën dritat e tij", en: "The showroom under its lights" } },
+  { src: "/photos/shop-front-dusk.webp", caption: { sq: "Dyqani në mbrëmje", en: "The shop at dusk" } },
+];

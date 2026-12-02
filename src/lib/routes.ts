@@ -3,6 +3,9 @@ import type { Locale } from "@/i18n/config";
 export const paths = {
   home: "",
   services: "/services",
+  service: (slug: string) => `/services/${slug}`,
+  products: "/products",
+  about: "/about",
   contact: "/contact",
   privacy: "/privacy",
 } as const;

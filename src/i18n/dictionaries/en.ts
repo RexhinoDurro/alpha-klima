@@ -6,6 +6,8 @@ const en = {
       "Air conditioners sold and installed within 24 hours in Tirana and across Albania. Mitsubishi Electric, Hisense and Bruno, with a 5-year warranty. Call +355 68 895 6601.",
     pageTitles: {
       services: "Air conditioner sales, installation and service",
+      products: "Air conditioners: Mitsubishi Electric, Hisense, Bruno",
+      about: "Alpha Klima showroom in Tirana",
       contact: "Contact and free quote",
       privacy: "Privacy",
       notFound: "Page not found",
@@ -13,6 +15,8 @@ const en = {
   },
   nav: {
     services: "Services",
+    products: "Products",
+    about: "Showroom",
     brands: "Brands",
     gallery: "Showroom",
     reviews: "Reviews",
@@ -37,6 +41,55 @@ const en = {
     videoLabel: "A dining room cooled by a ceiling cassette air conditioner",
   },
   video: { pause: "Pause video", play: "Play video" },
+  pages: {
+    products: {
+      title: "Air conditioners in our showroom",
+      sub: "Mitsubishi Electric, Hisense and Bruno, switched on in our shop on Rruga Karl Gega. Come and compare them before you choose.",
+      brandsTitle: "Models we sell",
+      typesTitle: "Every type of unit",
+      typesSub: "From a single bedroom to a hotel. These are the systems listed on our shop window.",
+      forLabel: "For",
+      sizingTitle: "What power does your room need?",
+      sizingSub: "A rough guide. Sun, ceiling height, insulation and windows change it, so we confirm the right power with you before installing.",
+      area: "Room size",
+      power: "Typical power",
+      ask: "Ask about this model",
+      noPhoto: "Ask us for photos and the price.",
+    },
+    about: {
+      title: "A showroom where the units are switched on",
+      sub: "Alpha Klima sells and installs air conditioners from its shop on Bulevardi i Ri, Rruga Karl Gega, in Tirana, and serves customers across Albania.",
+      storyTitle: "What you find at Alpha Klima",
+      story: [
+        "A showroom where Mitsubishi Electric, Hisense and Bruno units hang on the wall, switched on, so you can see the finish and hear how quiet they are before you buy.",
+        "A team that sells, installs and services: the people who advise you are the ones who install the unit and come back to clean it.",
+        "Installation usually within 24 hours, a 5-year warranty, and service across Albania, for apartments, private houses, villas, hotels and offices.",
+      ],
+      numbersTitle: "In numbers",
+      numbers: [
+        { value: "4.9", label: "Average from 52 Google reviews" },
+        { value: "24h", label: "Usual time to installation" },
+        { value: "5 yrs", label: "Warranty on units we install" },
+        { value: "3", label: "Brands in the showroom" },
+      ],
+      galleryTitle: "The shop and showroom",
+      visitTitle: "Visit us",
+    },
+    service: {
+      includes: "What is included",
+      faq: "Questions about this service",
+      others: "Other services",
+      see: "See the service",
+      breadcrumb: "Services",
+      photos: "Photos",
+    },
+  },
+  visit: {
+    title: "Come and see them switched on",
+    sub: "Our showroom is on Bulevardi i Ri, Rruga Karl Gega, Tirana. Open 24 hours, as listed on Google.",
+  },
+  rail: { title: "From our showroom and installations", sub: "Real photos of our shop, our units and our work." },
+
   localNav: { label: "On this page", services: "Services", ln: "Mitsubishi LN", rooms: "Split or multi", warranty: "Warranty", reviews: "Reviews", contact: "Quote" },
   ln: {
     title: "Mitsubishi Electric LN, on our wall",

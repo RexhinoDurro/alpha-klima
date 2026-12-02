@@ -6,6 +6,7 @@ export function LocalNav({ dict }: { dict: Dictionary }) {
   const items = [
     { href: "#sherbimet", label: t.services },
     { href: "#ln", label: t.ln },
+    { href: "#markat", label: dict.nav.products },
     { href: "#dhomat", label: t.rooms },
     { href: "#garancia", label: t.warranty },
     { href: "#vleresimet", label: t.reviews },

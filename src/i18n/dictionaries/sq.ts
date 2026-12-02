@@ -8,6 +8,8 @@ const sq: Dictionary = {
       "Shitje dhe montim kondicionerësh brenda 24 orësh në Tiranë dhe në gjithë Shqipërinë. Mitsubishi Electric, Hisense dhe Bruno, me garanci 5 vjet. Telefono +355 68 895 6601.",
     pageTitles: {
       services: "Shitje, montim dhe servis kondicionerësh",
+      products: "Kondicionerë Mitsubishi Electric, Hisense dhe Bruno",
+      about: "Showroom-i Alpha Klima në Tiranë",
       contact: "Kontakt dhe ofertë falas",
       privacy: "Privatësia",
       notFound: "Faqja nuk u gjet",
@@ -15,6 +17,8 @@ const sq: Dictionary = {
   },
   nav: {
     services: "Shërbimet",
+    products: "Produktet",
+    about: "Showroom",
     brands: "Markat",
     gallery: "Showroom",
     reviews: "Vlerësimet",
@@ -39,6 +43,55 @@ const sq: Dictionary = {
     videoLabel: "Një dhomë ngrënieje e ftohur nga një kondicioner kasetë në tavan",
   },
   video: { pause: "Ndalo videon", play: "Luaj videon" },
+  pages: {
+    products: {
+      title: "Kondicionerët në showroom-in tonë",
+      sub: "Mitsubishi Electric, Hisense dhe Bruno, të ndezur në dyqanin tonë në Rrugën Karl Gega. Ejani t'i krahasoni para se të zgjidhni.",
+      brandsTitle: "Modelet që shesim",
+      typesTitle: "Çdo lloj kondicioneri",
+      typesSub: "Nga një dhomë gjumi deri te një hotel. Këto janë sistemet që i kemi në vitrinë.",
+      forLabel: "Për",
+      sizingTitle: "Sa fuqi i duhet dhomës suaj?",
+      sizingSub: "Një udhëzues i përafërt. Dielli, lartësia e tavanit, izolimi dhe dritaret e ndryshojnë, prandaj fuqinë e duhur e konfirmojmë me ju para montimit.",
+      area: "Madhësia e dhomës",
+      power: "Fuqia e zakonshme",
+      ask: "Pyetni për këtë model",
+      noPhoto: "Na kërkoni foto dhe çmimin.",
+    },
+    about: {
+      title: "Një showroom ku kondicionerët janë të ndezur",
+      sub: "Alpha Klima shet dhe monton kondicionerë nga dyqani në Bulevardin e Ri, Rruga Karl Gega, në Tiranë, dhe u shërben klientëve në gjithë Shqipërinë.",
+      storyTitle: "Çfarë gjeni te Alpha Klima",
+      story: [
+        "Një showroom ku kondicionerët Mitsubishi Electric, Hisense dhe Bruno janë në mur, të ndezur, që të shihni ngjyrën dhe të dëgjoni sa të qetë janë para se të blini.",
+        "Një ekip që shet, monton dhe mirëmban: ata që ju këshillojnë janë ata që e montojnë kondicionerin dhe vijnë ta pastrojnë më pas.",
+        "Montim zakonisht brenda 24 orësh, garanci 5 vjet dhe shërbim në gjithë Shqipërinë, për apartamente, shtëpi private, vila, hotele dhe zyra.",
+      ],
+      numbersTitle: "Në shifra",
+      numbers: [
+        { value: "4.9", label: "Mesatarja nga 52 vlerësime në Google" },
+        { value: "24h", label: "Koha e zakonshme deri në montim" },
+        { value: "5 vjet", label: "Garanci për kondicionerët që montojmë" },
+        { value: "3", label: "Marka në showroom" },
+      ],
+      galleryTitle: "Dyqani dhe showroom-i",
+      visitTitle: "Na vizitoni",
+    },
+    service: {
+      includes: "Çfarë përfshin",
+      faq: "Pyetje për këtë shërbim",
+      others: "Shërbime të tjera",
+      see: "Shiko shërbimin",
+      breadcrumb: "Shërbimet",
+      photos: "Foto",
+    },
+  },
+  visit: {
+    title: "Ejani t'i shihni të ndezur",
+    sub: "Showroom-i ynë është në Bulevardin e Ri, Rruga Karl Gega, Tiranë. Hapur 24 orë, sipas Google.",
+  },
+  rail: { title: "Nga showroom-i dhe montimet tona", sub: "Foto të vërteta të dyqanit, kondicionerëve dhe punës sonë." },
+
   localNav: { label: "Në këtë faqe", services: "Shërbimet", ln: "Mitsubishi LN", rooms: "Split apo multi", warranty: "Garancia", reviews: "Vlerësimet", contact: "Oferta" },
   ln: {
     title: "Mitsubishi Electric LN, në murin tonë",

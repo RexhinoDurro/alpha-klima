@@ -36,6 +36,8 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
           </ul>
           <ul className="mt-6 space-y-2 text-muted">
             <li><Link href={localePath(locale, paths.services)} className="hover:text-ink">{dict.nav.services}</Link></li>
+            <li><Link href={localePath(locale, paths.products)} className="hover:text-ink">{dict.nav.products}</Link></li>
+            <li><Link href={localePath(locale, paths.about)} className="hover:text-ink">{dict.nav.about}</Link></li>
             <li><Link href={localePath(locale, paths.contact)} className="hover:text-ink">{dict.nav.contact}</Link></li>
           </ul>
         </div>

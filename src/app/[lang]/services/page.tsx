@@ -3,10 +3,10 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/metadata";
 import { paths } from "@/lib/routes";
 import { PageIntro } from "@/components/home/page-intro";
-import { Services } from "@/components/home/services";
-import { Brands } from "@/components/home/brands";
-import { Warranty } from "@/components/home/warranty";
+import { ServiceCards } from "@/components/home/service-cards";
+import { UnitTypes } from "@/components/home/unit-types";
 import { Process } from "@/components/home/process";
+import { Warranty } from "@/components/home/warranty";
 import { Faq } from "@/components/home/faq";
 import { FinalCta } from "@/components/home/final-cta";
 
@@ -22,10 +22,10 @@ export default async function ServicesPage() {
   return (
     <>
       <PageIntro title={dict.meta.pageTitles.services} sub={dict.services.sub} />
-      <Services locale={locale} dict={dict} showMore={false} />
-      <Brands dict={dict} />
-      <Warranty dict={dict} />
+      <ServiceCards locale={locale} dict={dict} withHeading={false} />
+      <UnitTypes locale={locale} dict={dict} />
       <Process dict={dict} />
+      <Warranty dict={dict} />
       <Faq locale={locale} dict={dict} />
       <FinalCta locale={locale} dict={dict} source="services" />
     </>

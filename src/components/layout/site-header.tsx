@@ -15,8 +15,8 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
   const home = localePath(locale);
   const links = [
     { href: localePath(locale, paths.services), label: dict.nav.services },
-    { href: `${home}#markat`, label: dict.nav.brands },
-    { href: `${home}#showroom`, label: dict.nav.gallery },
+    { href: localePath(locale, paths.products), label: dict.nav.products },
+    { href: localePath(locale, paths.about), label: dict.nav.about },
     { href: `${home}#vleresimet`, label: dict.nav.reviews },
     { href: localePath(locale, paths.contact), label: dict.nav.contact },
   ];
