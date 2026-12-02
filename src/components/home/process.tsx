@@ -14,8 +14,8 @@ export function Process({ dict }: { dict: Dictionary }) {
           <span aria-hidden="true" className="absolute top-[1.375rem] right-[12.5%] left-[12.5%] hidden h-px bg-line md:block" />
           {t.steps.map((step, i) => (
             <li key={step.title} className="relative text-center">
-              <span className="type-num mx-auto grid size-11 place-items-center rounded-full border border-ink bg-bg text-lg font-bold">{i + 1}</span>
-              <h3 className="mt-6 text-xl font-bold [font-stretch:110%]">{step.title}</h3>
+              <span className="type-num mx-auto grid size-11 place-items-center rounded-full border border-ink bg-bg text-lg font-semibold">{i + 1}</span>
+              <h3 className="mt-6 text-xl font-semibold [font-stretch:110%]">{step.title}</h3>
               <p className="mx-auto mt-3 max-w-[30ch] text-muted">{step.text}</p>
             </li>
           ))}

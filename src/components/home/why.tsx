@@ -24,7 +24,7 @@ export function Why({ dict }: { dict: Dictionary }) {
                       <StarIcon key={i} className="size-5" />
                     ))}
                   </span>
-                  <blockquote lang="sq" className="mt-5 text-[clamp(1.15rem,0.9rem+0.8vw,1.5rem)] leading-snug font-bold [font-stretch:108%]">“{item.proof.quote}”</blockquote>
+                  <blockquote lang="sq" className="mt-5 text-[clamp(1.15rem,0.9rem+0.8vw,1.5rem)] leading-snug font-semibold [font-stretch:108%]">“{item.proof.quote}”</blockquote>
                   <figcaption className="type-small mt-4 text-muted">{item.proof.name}</figcaption>
                 </figure>
               )}

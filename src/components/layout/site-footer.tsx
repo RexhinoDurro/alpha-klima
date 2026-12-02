@@ -49,6 +49,7 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
       <div className="border-t border-line">
         <div className="page-x type-small flex flex-col gap-2 py-5 text-muted sm:flex-row sm:justify-between">
           <p>© {year} {site.name}. {dict.footer.rights}{site.registration ? ` NIPT ${site.registration}` : ""}</p>
+          <p className="sm:text-center">{dict.footer.note}</p>
           <Link href={localePath(locale, paths.privacy)} className="hover:text-ink">{dict.footer.privacy}</Link>
         </div>
       </div>

@@ -38,7 +38,7 @@ export function Reviews({ locale, dict }: { locale: Locale; dict: Dictionary }) 
       <div className="page-x">
         <SectionHead id="reviews-title" title={t.title}>
           <div className="mt-8 flex flex-col items-center">
-            <span className="text-[clamp(3rem,2rem+3vw,4.5rem)] leading-none font-extrabold tracking-[-0.05em] [font-stretch:118%] type-num">{site.google.rating}</span>
+            <span className="text-[clamp(3rem,2rem+3vw,4.5rem)] leading-none font-semibold tracking-[-0.02em] [font-stretch:118%] type-num">{site.google.rating}</span>
             <span className="mt-3"><Stars size="size-5" /></span>
             <p className="type-small mt-2 text-muted">{t.sub}</p>
           </div>

@@ -5,7 +5,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { localePath, paths } from "@/lib/routes";
 import { SectionHead } from "@/components/ui/section-head";
 
-function hrefFor(locale: Locale, key: string) {
+export function hrefFor(locale: Locale, key: string) {
   if (key.startsWith("service:")) return localePath(locale, paths.service(key.slice(8)));
   return localePath(locale, key === "products" ? paths.products : paths.services);
 }

@@ -102,6 +102,7 @@ const en = {
       see: "See the service",
       breadcrumb: "Services",
       photos: "Photos",
+      stockNote: "Photos marked as illustrative are from Pexels; the rest are from our shop.",
     },
   },
   visit: {
@@ -238,7 +239,84 @@ const en = {
     orWhatsapp: "Or send it on WhatsApp",
     privacy: "We only use your details to reply to this request.",
   },
+  facts: {
+    title: "Alpha Klima in four numbers",
+    items: [
+      { value: "24", unit: "h", label: "from order to a working unit" },
+      { value: "5", unit: "yrs", label: "warranty on units we install" },
+      { value: "4.9", unit: "", label: "on Google, from 52 reviews" },
+      { value: "6", unit: "rooms", label: "on one outdoor unit with multi-split" },
+    ],
+  },
+  spaces: {
+    title: "The right unit for the room it goes in",
+    sub: "A bedroom, an office and a hotel need different power, noise levels and looks.",
+    note: "Illustrative photos",
+    items: [
+      { title: "Homes", text: "Quiet units for bedrooms and living rooms, in a colour that suits the wall.", photo: "/photos/stock/bedroom-bright.webp", alt: "A bright bedroom with a white wall-mounted air conditioner", href: "service:shitje-montim", action: "Buying and installation" },
+      { title: "Offices and shops", text: "Several rooms on one outdoor unit, or a ceiling cassette when wall space runs out.", photo: "/photos/stock/office.webp", alt: "An office with a desk and a wall-mounted air conditioner above the cabinets", href: "service:multi-split", action: "Multi-split systems" },
+      { title: "Hotels and restaurants", text: "Many rooms at once, with cleaning before every season so guests never notice the unit.", photo: "/photos/stock/hotel-room.webp", alt: "A hotel room with twin beds and an air conditioner above the desk", href: "service:biznese", action: "Systems for businesses" },
+    ],
+  },
+  care: {
+    title: "Clean it twice a year",
+    sub: "A clean air conditioner cools faster, uses less power and doesn't smell.",
+    seasons: [
+      { title: "Spring, April to May", text: "Before summer: filters and coils cleaned, gas pressure and the drain checked." },
+      { title: "Autumn, October to November", text: "Before heating: a full clean and a check of the outdoor unit and the water drain." },
+    ],
+    photo: "/photos/stock/dirty-coil.webp",
+    alt: "The coil of an outdoor unit covered in dust and fluff",
+    caption: "An outdoor coil that hasn't been cleaned (illustrative photo)",
+    signsTitle: "Book a clean sooner if you notice",
+    signs: ["A smell when it starts", "Water dripping from the indoor unit", "It takes longer to cool the room"],
+    action: "Book a clean",
+  },
+  guide: {
+    title: "How to choose an air conditioner",
+    sub: "The four questions we ask in the shop before recommending a model.",
+    photos: [
+      { src: "/photos/stock/indoor-inverter.webp", alt: "A white inverter indoor unit mounted high on a wall" },
+      { src: "/photos/stock/outdoor-white-wall.webp", alt: "An outdoor unit on a white wall under a blue sky" },
+    ],
+    note: "Illustrative photos",
+    items: [
+      { q: "How big is the room?", a: "Power is measured in BTU. A 20–25 m² room usually needs 9,000–12,000 BTU; sun, ceiling height and the floor change that." },
+      { q: "Inverter or not?", a: "An inverter lowers its power once the room reaches the temperature instead of switching off and on. That means less electricity and less noise." },
+      { q: "Will you heat with it too?", a: "Most models also heat in winter. If it will be your main heating, we recommend a model made for low outdoor temperatures." },
+      { q: "How quiet does it need to be?", a: "For bedrooms, compare the indoor unit's decibels at the lowest fan speed. The lower the number, the quieter it is." },
+    ],
+  },
+  install: {
+    title: "What a good installation looks like",
+    sub: "The parts you can't see after we leave decide how many years the unit will last.",
+    photos: [
+      { src: "/photos/stock/outdoor-bracket.webp", alt: "An outdoor unit on a level steel bracket with insulated pipes" },
+      { src: "/photos/stock/outdoor-row.webp", alt: "Several outdoor units in a row on wall brackets" },
+    ],
+    note: "Illustrative photos",
+    items: [
+      { title: "Level bracket", text: "The outdoor unit sits level, far enough from the wall to breathe." },
+      { title: "Insulated pipes", text: "Copper lines insulated and fixed along the wall, not hanging." },
+      { title: "Vacuum first", text: "The line is vacuumed before the gas is opened." },
+      { title: "Leak check", text: "Every pipe joint is checked for leaks." },
+      { title: "Drain with a slope", text: "So water never runs back into the wall." },
+      { title: "Tested before we leave", text: "Cooling and heating tested with you in the room." },
+    ],
+  },
+  instagram: {
+    title: "Recent installations, on Instagram",
+    sub: "We post the units that arrive and the jobs we finish.",
+    handle: "@alpha.klima",
+    action: "Open Instagram",
+    photos: [
+      { src: "/photos/mitsubishi-white-spot.webp", alt: "A white Mitsubishi Electric unit under a spotlight in the showroom" },
+      { src: "/photos/mitsubishi-red-texture.webp", alt: "Close-up of the ruby red LN finish" },
+      { src: "/photos/mitsubishi-detail-white.webp", alt: "The Mitsubishi Electric logo on a white unit" },
+    ],
+  },
   footer: {
+    note: "Shop and installation photos are our own. Videos and photos marked illustrative are from Pexels.",
     tagline: "Air conditioners sold, installed and serviced in Tirana and across Albania.",
     rights: "All rights reserved.",
     privacy: "Privacy",

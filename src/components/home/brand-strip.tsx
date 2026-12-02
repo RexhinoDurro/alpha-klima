@@ -10,7 +10,7 @@ function Row({ hidden = false }: { hidden?: boolean }) {
           {b.logo ? (
             <Image src={b.logo} alt={hidden ? "" : b.name} width={180} height={48} className="h-9 w-auto md:h-11" />
           ) : (
-            <span className="text-[clamp(1.75rem,1.2rem+2vw,3rem)] leading-none font-extrabold tracking-[-0.03em] whitespace-nowrap [font-stretch:118%]">
+            <span className="text-[clamp(1.75rem,1.2rem+2vw,3rem)] leading-none font-semibold tracking-[-0.02em] whitespace-nowrap [font-stretch:118%]">
               {b.name}
             </span>
           )}

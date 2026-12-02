@@ -108,3 +108,16 @@ Title in columns 1 to 4 (sticky on desktop where the content is long), content i
 - **Marquee:** the only looping motion on the site. Pauses on hover and focus; static for
   reduced motion.
 - **Logos:** never redraw a manufacturer's logo. Use official files from the brand only.
+
+## v3 (2 Dec 2026): more sections, type system tightened
+
+- Type follows the VectorLab typography rule: three weights only (400 body, 500 labels and buttons, 600 headings), heading line-height 1.1–1.2, tracking no tighter than -0.02em. Scale, not weight, makes hierarchy.
+- New sections, each answering one customer question:
+  - Facts (home): four oversized numbers, the single moment of exaggerated scale on the page.
+  - Spaces (home, products): "is this for my kind of place?" Homes, offices, hotels.
+  - Care (home, services, cleaning page): when to clean, what neglect looks like, warning signs.
+  - Guide (products): the four questions asked in the shop.
+  - Install (services, buying-and-installation page): what a good installation includes. TODO(client): confirm the six checks match how the team works.
+  - Instagram (home, showroom): three square real photos and one link out.
+- Stock photos live in public/photos/stock (Pexels, no competitor logos, no unsafe-work scenes) and are always marked "illustrative" in visible text. The footer says which photos are the shop's own.
+- Service galleries hold 3 or 6 photos so the 3-column grid never leaves a gap.

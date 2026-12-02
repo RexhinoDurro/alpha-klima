@@ -49,6 +49,9 @@ export const services: Service[] = [
       { src: "/photos/installed-bedroom.webp", alt: { sq: "Kondicioner Mitsubishi Electric i montuar në një dhomë gjumi", en: "A Mitsubishi Electric unit installed in a bedroom" } },
       { src: "/photos/outdoor-unit-mitsubishi.webp", alt: { sq: "Njësi e jashtme Mitsubishi Electric", en: "A Mitsubishi Electric outdoor unit" } },
       { src: "/photos/mitsubishi-white-spot.webp", alt: { sq: "Kondicioner Mitsubishi Electric i bardhë në showroom", en: "A white Mitsubishi Electric unit in the showroom" } },
+      { src: "/photos/stock/outdoor-bracket.webp", alt: { sq: "Njësi e jashtme mbi mbajtëse të niveluar (foto ilustruese)", en: "Outdoor unit on a level bracket (illustrative photo)" } },
+      { src: "/photos/stock/bedroom-dark-unit.webp", alt: { sq: "Dhomë gjumi me njësi të zezë në mur (foto ilustruese)", en: "Bedroom with a black wall unit (illustrative photo)" } },
+      { src: "/photos/stock/bedroom-wood.webp", alt: { sq: "Dhomë gjumi me kondicioner mbi dritare (foto ilustruese)", en: "Bedroom with a unit above the window (illustrative photo)" } },
     ],
     video: null,
     includes: {
@@ -97,6 +100,7 @@ export const services: Service[] = [
     gallery: [
       { src: "/photos/installed-bedroom.webp", alt: { sq: "Kondicioner i montuar në një dhomë gjumi", en: "A unit installed in a bedroom" } },
       { src: "/photos/mitsubishi-kirigamine-zen.webp", alt: { sq: "Kondicioneri Mitsubishi Electric Kirigamine Zen", en: "Mitsubishi Electric Kirigamine Zen unit" } },
+      { src: "/photos/stock/indoor-inverter.webp", alt: { sq: "Njësi e brendshme lart në mur (foto ilustruese)", en: "Indoor unit high on a wall (illustrative photo)" } },
     ],
     video: "cleaning",
     includes: {
@@ -129,7 +133,11 @@ export const services: Service[] = [
     },
     photo: "/photos/outdoor-unit-mitsubishi.webp",
     photoAlt: { sq: "Njësi e jashtme Mitsubishi Electric", en: "A Mitsubishi Electric outdoor unit" },
-    gallery: [],
+    gallery: [
+      { src: "/photos/stock/multimeter.webp", alt: { sq: "Multimetër dhe automate për kontrollin elektrik (foto ilustruese)", en: "Multimeter and breakers for the electrical check (illustrative photo)" } },
+      { src: "/photos/stock/outdoor-white-wall.webp", alt: { sq: "Njësi e jashtme në mur të bardhë (foto ilustruese)", en: "Outdoor unit on a white wall (illustrative photo)" } },
+      { src: "/photos/stock/indoor-inverter.webp", alt: { sq: "Njësi e brendshme inverter (foto ilustruese)", en: "Inverter indoor unit (illustrative photo)" } },
+    ],
     video: "gas",
     includes: {
       sq: ["Diagnostikim i problemit", "Kontroll për rrjedhje gazi", "Mbushje me gaz sipas modelit", "Riparim ose ndërrim i pjesës me defekt", "Testim pas punës"],
@@ -163,6 +171,8 @@ export const services: Service[] = [
     photoAlt: { sq: "Njësi e brendshme e montuar në një dhomë", en: "An indoor unit installed in a room" },
     gallery: [
       { src: "/photos/mitsubishi-ln-red-white.webp", alt: { sq: "Njësi të brendshme LN të kuqe dhe të bardhë", en: "Red and white LN indoor units" } },
+      { src: "/photos/stock/outdoor-row.webp", alt: { sq: "Disa njësi të jashtme në rresht (foto ilustruese)", en: "Several outdoor units in a row (illustrative photo)" } },
+      { src: "/photos/stock/lounge-black-unit.webp", alt: { sq: "Sallon me njësi të zezë në mur (foto ilustruese)", en: "Living room with a black wall unit (illustrative photo)" } },
     ],
     video: "multisplit",
     includes: {
@@ -197,6 +207,11 @@ export const services: Service[] = [
     photoAlt: { sq: "Dyqani Alpha Klima në Rrugën Karl Gega në mbrëmje", en: "The Alpha Klima shop on Rruga Karl Gega at dusk" },
     gallery: [
       { src: "/photos/shop-window-services.webp", alt: { sq: "Vitrina me listën e sistemeve: murale, tokësore, kollonë, kasetë, chiller, VRF", en: "Shop window listing wall, floor, column, cassette, chiller and VRF systems" } },
+      { src: "/photos/stock/office-building.webp", alt: { sq: "Ndërtesë zyrash me njësi të jashtme (foto ilustruese)", en: "Office building with outdoor units (illustrative photo)" } },
+      { src: "/photos/stock/office.webp", alt: { sq: "Zyrë me kondicioner në mur (foto ilustruese)", en: "Office with a wall-mounted unit (illustrative photo)" } },
+      { src: "/photos/stock/hotel-room.webp", alt: { sq: "Dhomë hoteli me kondicioner (foto ilustruese)", en: "Hotel room with an air conditioner (illustrative photo)" } },
+      { src: "/photos/stock/city-building.webp", alt: { sq: "Ndërtesë zyrash me shumë njësi të jashtme (foto ilustruese)", en: "Office block with many outdoor units (illustrative photo)" } },
+      { src: "/photos/stock/lounge-black-unit.webp", alt: { sq: "Ambient pritjeje me njësi të zezë (foto ilustruese)", en: "Lounge with a black wall unit (illustrative photo)" } },
     ],
     video: "commercial",
     includes: {

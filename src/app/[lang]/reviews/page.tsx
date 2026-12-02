@@ -24,7 +24,7 @@ export default async function ReviewsPage() {
         <div className="page-x">
           <SectionHead id="page-title" as="h1" title={t.title} sub={t.pageSub}>
             <div className="mt-10 flex flex-col items-center">
-              <span className="type-num text-[clamp(4rem,2.5rem+5vw,7rem)] leading-none font-extrabold tracking-[-0.05em] [font-stretch:118%]">{site.google.rating}</span>
+              <span className="type-num text-[clamp(4rem,2.5rem+5vw,7rem)] leading-none font-semibold tracking-[-0.02em] [font-stretch:118%]">{site.google.rating}</span>
               <span className="mt-4"><Stars size="size-6" /></span>
               <p className="mt-3 text-muted">{t.sub}</p>
               <a href={site.google.reviewsUrl} className="btn btn-line mt-7">{t.all}</a>

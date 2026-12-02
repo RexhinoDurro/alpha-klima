@@ -12,6 +12,7 @@ import { PageIntro } from "@/components/home/page-intro";
 import { Reviews } from "@/components/home/reviews";
 import { Gallery } from "@/components/home/gallery";
 import { Visit } from "@/components/home/visit";
+import { Instagram } from "@/components/home/instagram";
 import { FinalCta } from "@/components/home/final-cta";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -46,7 +47,7 @@ export default async function AboutPage() {
           <ol className="mt-14 grid gap-6 md:grid-cols-3">
             {t.story.map((p, i) => (
               <li key={p} className="rounded-[var(--radius-md)] border border-line p-8 text-center">
-                <span className="type-num mx-auto grid size-11 place-items-center rounded-full border border-ink font-bold">{i + 1}</span>
+                <span className="type-num mx-auto grid size-11 place-items-center rounded-full border border-ink font-semibold">{i + 1}</span>
                 <p className="mt-6 text-lg leading-relaxed">{p}</p>
               </li>
             ))}
@@ -60,7 +61,7 @@ export default async function AboutPage() {
           <ul className="mt-14 grid grid-cols-2 gap-6 lg:grid-cols-4">
             {t.numbers.map((n) => (
               <li key={n.label} className="rounded-[var(--radius-md)] border border-line p-7 text-center">
-                <p className="type-num text-[clamp(2.5rem,1.8rem+2.4vw,4rem)] leading-none font-extrabold tracking-[-0.04em] [font-stretch:118%]">{n.value}</p>
+                <p className="type-num text-[clamp(2.5rem,1.8rem+2.4vw,4rem)] leading-none font-semibold tracking-[-0.02em] [font-stretch:118%]">{n.value}</p>
                 <p className="mt-4 text-muted">{n.label}</p>
               </li>
             ))}
@@ -73,6 +74,7 @@ export default async function AboutPage() {
 
       <Gallery locale={locale} dict={dict} count={9} link={false} />
       <Reviews locale={locale} dict={dict} />
+      <Instagram dict={dict} />
       <Visit dict={dict} />
       <FinalCta locale={locale} dict={dict} source="about" />
     </>

@@ -17,7 +17,7 @@ export function Sizing({ dict }: { dict: Dictionary }) {
               <dt className="type-small text-muted">{t.area}</dt>
               <dd className="type-num mt-1 text-lg">{r.area}</dd>
               <dt className="type-small mt-5 text-muted">{t.power}</dt>
-              <dd className="type-num mt-1 text-[clamp(1.5rem,1.2rem+1vw,2rem)] font-extrabold [font-stretch:115%]">{r.btu}</dd>
+              <dd className="type-num mt-1 text-[clamp(1.5rem,1.2rem+1vw,2rem)] font-semibold [font-stretch:115%]">{r.btu}</dd>
             </div>
           ))}
         </dl>

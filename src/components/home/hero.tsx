@@ -28,7 +28,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
             </span>
             {t.rating}
           </a>
-          <h1 id="hero-title" className="mx-auto mt-6 max-w-[16ch] text-[clamp(2.25rem,1.1rem+4.2vw,4.75rem)] leading-[1] font-extrabold tracking-[-0.045em] [font-stretch:118%] text-balance">
+          <h1 id="hero-title" className="mx-auto mt-6 max-w-[16ch] text-[clamp(2.25rem,1.1rem+4.2vw,4.75rem)] leading-[1.1] font-semibold tracking-[-0.045em] [font-stretch:118%] text-balance">
             {t.title}
           </h1>
           <p className="mx-auto mt-6 hidden max-w-[52ch] text-lg text-bg/85 sm:block">{t.sub}</p>

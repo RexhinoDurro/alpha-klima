@@ -104,6 +104,7 @@ const sq: Dictionary = {
       see: "Shiko shërbimin",
       breadcrumb: "Shërbimet",
       photos: "Foto",
+      stockNote: "Fotot ilustruese janë nga Pexels; të tjerat janë nga dyqani ynë.",
     },
   },
   visit: {
@@ -240,7 +241,84 @@ const sq: Dictionary = {
     orWhatsapp: "Ose dërgojeni në WhatsApp",
     privacy: "Të dhënat i përdorim vetëm për t'ju përgjigjur kësaj kërkese.",
   },
+  facts: {
+    title: "Alpha Klima në katër numra",
+    items: [
+      { value: "24", unit: "orë", label: "nga porosia te kondicioneri që punon" },
+      { value: "5", unit: "vjet", label: "garanci për njësitë që montojmë" },
+      { value: "4.9", unit: "", label: "në Google, nga 52 vlerësime" },
+      { value: "6", unit: "dhoma", label: "me një njësi të jashtme, me multi-split" },
+    ],
+  },
+  spaces: {
+    title: "Njësia e duhur për dhomën ku shkon",
+    sub: "Një dhomë gjumi, një zyrë dhe një hotel kanë nevoja të ndryshme për fuqi, zhurmë dhe pamje.",
+    note: "Foto ilustruese",
+    items: [
+      { title: "Shtëpi", text: "Njësi të qeta për dhoma gjumi dhe sallone, në ngjyrën që i shkon murit.", photo: "/photos/stock/bedroom-bright.webp", alt: "Dhomë gjumi e ndriçuar me kondicioner të bardhë në mur", href: "service:shitje-montim", action: "Shitje dhe montim" },
+      { title: "Zyra dhe dyqane", text: "Disa dhoma me një njësi të jashtme, ose kasetë në tavan kur muri nuk mjafton.", photo: "/photos/stock/office.webp", alt: "Zyrë me tavolinë dhe kondicioner në mur mbi dollapët", href: "service:multi-split", action: "Sisteme multi-split" },
+      { title: "Hotele dhe restorante", text: "Shumë dhoma njëherësh, me pastrim para çdo sezoni që klienti të mos e vërejë njësinë.", photo: "/photos/stock/hotel-room.webp", alt: "Dhomë hoteli me dy shtretër dhe kondicioner mbi tavolinë", href: "service:biznese", action: "Sisteme për biznese" },
+    ],
+  },
+  care: {
+    title: "Pastrojeni dy herë në vit",
+    sub: "Një kondicioner i pastër ftoh më shpejt, harxhon më pak rrymë dhe nuk mban erë.",
+    seasons: [
+      { title: "Pranverë, prill–maj", text: "Para verës: pastrim filtrash dhe serpentinash, kontroll i presionit të gazit dhe i drenazhit." },
+      { title: "Vjeshtë, tetor–nëntor", text: "Para ngrohjes: pastrim i plotë dhe kontroll i njësisë së jashtme dhe i shkarkimit të ujit." },
+    ],
+    photo: "/photos/stock/dirty-coil.webp",
+    alt: "Serpentina e një njësie të jashtme e mbuluar me pluhur",
+    caption: "Serpentinë e jashtme që nuk është pastruar (foto ilustruese)",
+    signsTitle: "Rezervoni pastrimin më herët nëse vini re",
+    signs: ["Erë kur ndizet", "Pika uji nga njësia e brendshme", "Dhoma ftohet më ngadalë"],
+    action: "Rezervo pastrimin",
+  },
+  guide: {
+    title: "Si të zgjidhni kondicionerin",
+    sub: "Katër pyetjet që bëjmë në dyqan para se të rekomandojmë një model.",
+    photos: [
+      { src: "/photos/stock/indoor-inverter.webp", alt: "Njësi e brendshme inverter e bardhë, lart në mur" },
+      { src: "/photos/stock/outdoor-white-wall.webp", alt: "Njësi e jashtme në një mur të bardhë nën qiell blu" },
+    ],
+    note: "Foto ilustruese",
+    items: [
+      { q: "Sa e madhe është dhoma?", a: "Fuqia matet në BTU. Një dhomë 20–25 m² zakonisht kërkon 9.000–12.000 BTU; dielli, lartësia e tavanit dhe kati e ndryshojnë." },
+      { q: "Inverter apo jo?", a: "Inverteri e ul fuqinë kur dhoma arrin temperaturën, në vend që të fiket e të ndizet. Kjo do të thotë më pak rrymë dhe më pak zhurmë." },
+      { q: "Do ta përdorni edhe për ngrohje?", a: "Shumica e modeleve ngrohin edhe në dimër. Nëse do të jetë ngrohja kryesore, ju rekomandojmë një model të bërë për temperatura të ulëta jashtë." },
+      { q: "Sa e qetë duhet të jetë?", a: "Për dhoma gjumi krahasoni decibelët e njësisë së brendshme në shpejtësinë më të ulët. Sa më i ulët numri, aq më e qetë." },
+    ],
+  },
+  install: {
+    title: "Si duket një montim i mirë",
+    sub: "Pjesët që nuk shihen pasi ikim vendosin sa vite do të punojë kondicioneri.",
+    photos: [
+      { src: "/photos/stock/outdoor-bracket.webp", alt: "Njësi e jashtme mbi mbajtëse çeliku të niveluar me tuba të izoluar" },
+      { src: "/photos/stock/outdoor-row.webp", alt: "Disa njësi të jashtme në rresht mbi mbajtëse muri" },
+    ],
+    note: "Foto ilustruese",
+    items: [
+      { title: "Mbajtëse e niveluar", text: "Njësia e jashtme rri drejt, aq larg murit sa të marrë ajër." },
+      { title: "Tuba të izoluar", text: "Tubat e bakrit të izoluar dhe të fiksuar në mur, jo të varur." },
+      { title: "Vakuum në fillim", text: "Linja vakuumohet para se të hapet gazi." },
+      { title: "Kontroll rrjedhjeje", text: "Çdo lidhje tubi kontrollohet për rrjedhje." },
+      { title: "Drenazh me pjerrësi", text: "Që uji të mos kthehet kurrë në mur." },
+      { title: "Provë para se të ikim", text: "Ftohja dhe ngrohja provohen me ju në dhomë." },
+    ],
+  },
+  instagram: {
+    title: "Montimet e fundit, në Instagram",
+    sub: "Postojmë njësitë që na vijnë dhe punët që mbarojmë.",
+    handle: "@alpha.klima",
+    action: "Hap Instagram",
+    photos: [
+      { src: "/photos/mitsubishi-white-spot.webp", alt: "Njësi e bardhë Mitsubishi Electric nën dritë në showroom" },
+      { src: "/photos/mitsubishi-red-texture.webp", alt: "Afër, sipërfaqja e kuqe rubin e serisë LN" },
+      { src: "/photos/mitsubishi-detail-white.webp", alt: "Logoja Mitsubishi Electric në një njësi të bardhë" },
+    ],
+  },
   footer: {
+    note: "Fotot e dyqanit dhe të montimeve janë tonat. Videot dhe fotot e shënuara si ilustruese janë nga Pexels.",
     tagline: "Shitje, montim dhe servis kondicionerësh në Tiranë dhe në gjithë Shqipërinë.",
     rights: "Të gjitha të drejtat të rezervuara.",
     privacy: "Privatësia",

@@ -15,6 +15,8 @@ import { PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { FinalCta } from "@/components/home/final-cta";
 import { SectionHead } from "@/components/ui/section-head";
 import styles from "@/components/home/faq.module.css";
+import { Install } from "@/components/home/install";
+import { Care } from "@/components/home/care";
 
 export function generateStaticParams() {
   return locales.flatMap((lang) => serviceSlugs.map((slug) => ({ lang, slug })));
@@ -136,8 +138,14 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
               </li>
             ))}
           </ul>
+          {svc.gallery.some((g) => g.src.includes("/stock/")) ? (
+            <p className="page-x type-small mt-6 text-center text-muted">{t.stockNote}</p>
+          ) : null}
         </section>
       ) : null}
+
+      {svc.slug === "shitje-montim" ? <Install dict={dict} /> : null}
+      {svc.slug === "pastrim" ? <Care locale={locale} dict={dict} /> : null}
 
       {/* Service FAQ */}
       <section aria-labelledby="svc-faq-title" className="section-y border-t border-line">
@@ -168,7 +176,7 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
                   <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-md)] bg-surface-2">
                     <Image src={o.photo} alt={o.photoAlt[locale]} fill sizes="(min-width: 1024px) 24vw, 50vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
                   </div>
-                  <p className="mt-4 text-center font-bold [font-stretch:108%] group-hover:underline">{o.title[locale]}</p>
+                  <p className="mt-4 text-center font-semibold [font-stretch:108%] group-hover:underline">{o.title[locale]}</p>
                 </Link>
               </li>
             ))}
