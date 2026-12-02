@@ -10,7 +10,7 @@ export function Visit({ dict }: { dict: Dictionary }) {
     <section aria-labelledby="visit-title" className="relative mx-[var(--frame-gap)] my-[var(--frame-gap)] overflow-hidden rounded-[var(--radius-lg)]">
       <Image src="/photos/shop-front-dusk.webp" alt={dict.gallery.photos[0].alt} fill sizes="100vw" className="object-cover object-[50%_60%]" />
       <div aria-hidden="true" className="absolute inset-0 bg-ink/55" />
-      <div className="relative flex min-h-[560px] items-center justify-center px-5 py-20 text-center text-bg md:min-h-[620px]">
+      <div className="on-media relative flex min-h-[560px] items-center justify-center px-5 py-20 text-center text-bg md:min-h-[620px]">
         <div className="max-w-[44rem]">
           <h2 id="visit-title" className="type-h2">{t.title}</h2>
           <p className="type-lead mx-auto mt-5 max-w-[44ch] text-bg/85">{t.sub}</p>

@@ -72,7 +72,7 @@ export function VideoFrame({ video, label, pauseLabel, playLabel, className = ""
       <button
         type="button"
         onClick={toggle}
-        className="absolute right-3 bottom-3 z-20 grid size-10 place-items-center rounded-full bg-bg/90 text-ink shadow-float transition-transform active:scale-95"
+        className="absolute right-3 bottom-3 z-20 grid size-11 place-items-center rounded-full bg-bg/90 text-ink shadow-float transition-transform duration-150 active:scale-95 focus-visible:outline-offset-0 focus-visible:outline-ink"
       >
         {playing ? <PauseIcon className="size-4" /> : <PlayIcon className="size-4" />}
         <span className="sr-only">{playing ? pauseLabel : playLabel}</span>

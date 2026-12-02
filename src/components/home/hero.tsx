@@ -18,7 +18,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
     >
       <VideoFrame video={videos.hero} label={t.videoLabel} pauseLabel={dict.video.pause} playLabel={dict.video.play} priority className="absolute inset-0" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-ink/50" />
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-5 pb-[var(--tabbar-h)] text-center text-bg sm:pb-0">
+      <div className="on-media pointer-events-none absolute inset-0 flex items-center justify-center px-5 pb-[var(--tabbar-h)] text-center text-bg sm:pb-0">
         <div className="mx-auto max-w-[60rem]">
           <a href={site.google.reviewsUrl} className="pointer-events-auto inline-flex items-center gap-2 text-sm font-medium text-bg/90 hover:text-bg">
             <span className="flex text-accent" aria-hidden="true">

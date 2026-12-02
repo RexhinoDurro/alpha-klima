@@ -46,7 +46,7 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
           <ul className="flex items-center gap-7 text-[0.95rem] font-medium text-ink">
             {links.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="transition-colors hover:text-accent-ink">
+                <Link href={l.href} className="inline-flex min-h-11 items-center transition-colors hover:text-accent-ink">
                   {l.label}
                 </Link>
               </li>

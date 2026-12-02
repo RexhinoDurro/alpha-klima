@@ -121,3 +121,14 @@ Title in columns 1 to 4 (sticky on desktop where the content is long), content i
   - Instagram (home, showroom): three square real photos and one link out.
 - Stock photos live in public/photos/stock (Pexels, no competitor logos, no unsafe-work scenes) and are always marked "illustrative" in visible text. The footer says which photos are the shop's own.
 - Service galleries hold 3 or 6 photos so the 3-column grid never leaves a gap.
+
+## v4 (2 Dec 2026): unique section forms, anti-AI audit fixes
+
+Each new section uses a form no other section uses, so the page stops reading as "centered title + equal cards" repeated:
+- Sizer (home, products): an instrument. Slider and sun choice, a large BTU readout, and the WhatsApp message it writes.
+- Compare (products): a real table, stacked into pairs on phones.
+- Noise (products): a decibel ruler. LN figures from Mitsubishi Electric's MSZ-LN25/35 specs (19 dB(A) quietest, 42 highest, outdoor 46 cooling); everyday sounds marked approximate. Phones get a sorted list with bars.
+- Year (services, cleaning page): a 12-month calendar strip for cooling, heating and cleaning windows.
+- Install was a grid of identical check-icon cards; it is now a numbered sequence, because installation is a sequence.
+
+Audit fixes: focus ring now accent-ink (gold was ~2.2:1 on white), white on photos and video; form fields keep the ring; the select has its own label; pointer cursor on buttons, selects and option labels; desktop nav links 44px tall; video button 44px; hover-zoom durations moved onto the 300ms token.

@@ -10,7 +10,7 @@ import { WhatsAppIcon } from "@/components/ui/icons";
 const initial: QuoteState = { status: "idle" };
 
 const input =
-  "mt-2 block w-full rounded-[var(--radius-sm)] border border-line bg-white px-4 py-3.5 text-base text-ink outline-none transition-colors focus:border-ink aria-[invalid=true]:border-danger";
+  "mt-2 block w-full rounded-[var(--radius-sm)] border border-line bg-white px-4 py-3.5 text-base text-ink transition-colors focus:border-ink aria-[invalid=true]:border-danger";
 
 export function QuoteForm({ locale, dict, source }: { locale: Locale; dict: Dictionary; source: string }) {
   const t = dict.form;
@@ -67,9 +67,10 @@ export function QuoteForm({ locale, dict, source }: { locale: Locale; dict: Dict
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <label className="block font-semibold">
-          {t.need}
+        <div>
+          <label htmlFor="quote-need" className="block font-semibold">{t.need}</label>
           <select
+            id="quote-need"
             name="need"
             defaultValue={v?.need ?? t.needs[0]}
             onChange={(e) => setDraft((d) => ({ ...d, need: e.target.value }))}
@@ -79,7 +80,7 @@ export function QuoteForm({ locale, dict, source }: { locale: Locale; dict: Dict
               <option key={n}>{n}</option>
             ))}
           </select>
-        </label>
+        </div>
         <label className="block font-semibold">
           {t.city} <span className="font-normal text-muted">({t.optional})</span>
           <input

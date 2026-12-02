@@ -9,7 +9,7 @@ import { Process } from "@/components/home/process";
 import { Warranty } from "@/components/home/warranty";
 import { Faq } from "@/components/home/faq";
 import { Install } from "@/components/home/install";
-import { Care } from "@/components/home/care";
+import { Year } from "@/components/home/year";
 import { FinalCta } from "@/components/home/final-cta";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -28,7 +28,7 @@ export default async function ServicesPage() {
       <UnitTypes locale={locale} dict={dict} />
       <Install dict={dict} />
       <Process dict={dict} />
-      <Care locale={locale} dict={dict} />
+      <Year locale={locale} dict={dict} />
       <Warranty dict={dict} />
       <Faq locale={locale} dict={dict} />
       <FinalCta locale={locale} dict={dict} source="services" />

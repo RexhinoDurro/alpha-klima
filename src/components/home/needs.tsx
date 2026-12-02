@@ -22,7 +22,7 @@ export function Needs({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             <li key={item.title} className="flex">
               <Link href={hrefFor(locale, item.href)} className="group flex w-full flex-col rounded-[var(--radius-md)] border border-line p-3 transition-colors hover:border-ink">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[calc(var(--radius-md)-6px)] bg-surface-2">
-                  <Image src={item.photo} alt={item.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-[400ms] ease-out group-hover:scale-[1.03]" />
+                  <Image src={item.photo} alt={item.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]" />
                 </div>
                 <div className="flex flex-1 flex-col px-3 pt-6 pb-4">
                   <h3 className="type-h3">{item.title}</h3>

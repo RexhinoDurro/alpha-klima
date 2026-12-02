@@ -211,13 +211,22 @@
     font-weight: 600;
   }
 
+  button:not(:disabled),
+  select,
+  summary,
+  [role="button"],
+  label:has(> input[type="radio"]),
+  label:has(> input[type="checkbox"]) {
+    cursor: pointer;
+  }
+
   ::selection {
     background: var(--c-accent);
     color: var(--c-on-accent);
   }
 
   :focus-visible {
-    outline: 2px solid var(--c-accent);
+    outline: 2px solid var(--c-accent-ink);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -274,6 +283,12 @@ details.faq summary::-webkit-details-marker {
 }
 
 /* ---------- Buttons ---------- */
+/* On photos and video the dark ring would vanish: use white there. */
+.btn-on-media:focus-visible,
+.on-media :focus-visible {
+  outline-color: #fff;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;

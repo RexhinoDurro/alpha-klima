@@ -6,10 +6,12 @@ import { PageIntro } from "@/components/home/page-intro";
 import { ProductList } from "@/components/home/product-list";
 import { LnFinish } from "@/components/home/ln-finish";
 import { UnitTypes } from "@/components/home/unit-types";
-import { Sizing } from "@/components/home/sizing";
 import { Rooms } from "@/components/home/rooms";
 import { Guide } from "@/components/home/guide";
 import { Spaces } from "@/components/home/spaces";
+import { Sizer } from "@/components/home/sizer";
+import { Compare } from "@/components/home/compare";
+import { Noise } from "@/components/home/noise";
 import { FinalCta } from "@/components/home/final-cta";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -25,9 +27,11 @@ export default async function ProductsPage() {
     <>
       <PageIntro title={dict.pages.products.title} sub={dict.pages.products.sub} />
       <ProductList locale={locale} dict={dict} />
-      <Guide dict={dict} />
+      <Sizer locale={locale} dict={dict} />
+      <Compare dict={dict} />
       <LnFinish dict={dict} />
-      <Sizing dict={dict} />
+      <Noise dict={dict} />
+      <Guide dict={dict} />
       <Rooms dict={dict} />
       <Spaces locale={locale} dict={dict} />
       <UnitTypes locale={locale} dict={dict} />

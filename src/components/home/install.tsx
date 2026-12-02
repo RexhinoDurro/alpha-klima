@@ -1,9 +1,8 @@
 import Image from "next/image";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { SectionHead } from "@/components/ui/section-head";
-import { CheckIcon } from "@/components/ui/icons";
 
-/** What a good installation includes: two equal photos and a 3×2 checklist. */
+/** What a good installation includes, in the order the work is done: two photos, then a numbered sequence. */
 export function Install({ dict }: { dict: Dictionary }) {
   const t = dict.install;
   return (
@@ -18,15 +17,17 @@ export function Install({ dict }: { dict: Dictionary }) {
           ))}
         </ul>
         <p className="type-small mt-3 text-center text-muted">{t.note}</p>
-        <ul className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-          {t.items.map((it) => (
-            <li key={it.title} className="flex flex-col items-center bg-bg px-6 py-9 text-center">
-              <span className="grid size-11 place-items-center rounded-full border border-line text-accent-ink"><CheckIcon className="size-5" /></span>
-              <h3 className="type-h3 mt-5">{it.title}</h3>
-              <p className="mt-2 max-w-[30ch] text-muted">{it.text}</p>
+        <ol className="mx-auto mt-12 grid max-w-[64rem] gap-x-12 sm:grid-cols-2">
+          {t.items.map((it, i) => (
+            <li key={it.title} className="flex gap-5 border-t border-line py-6">
+              <span className="type-num w-8 shrink-0 text-[1.75rem] leading-none font-semibold text-accent-ink">{i + 1}</span>
+              <div>
+                <h3 className="type-h3">{it.title}</h3>
+                <p className="mt-2 text-muted">{it.text}</p>
+              </div>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   );

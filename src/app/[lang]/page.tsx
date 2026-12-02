@@ -13,6 +13,7 @@ import { Process } from "@/components/home/process";
 import { Gallery } from "@/components/home/gallery";
 import { Reviews } from "@/components/home/reviews";
 import { Faq } from "@/components/home/faq";
+import { Sizer } from "@/components/home/sizer";
 import { FinalCta } from "@/components/home/final-cta";
 import { Facts } from "@/components/home/facts";
 import { Spaces } from "@/components/home/spaces";
@@ -36,6 +37,7 @@ export default async function HomePage() {
       <BrandStrip dict={dict} />
       <Facts dict={dict} />
       <Needs locale={locale} dict={dict} />
+      <Sizer locale={locale} dict={dict} />
       <Why dict={dict} />
       <LnFinish dict={dict} />
       <Spaces locale={locale} dict={dict} />
