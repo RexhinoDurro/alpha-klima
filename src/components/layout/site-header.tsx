@@ -1,0 +1,96 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
+import { localePath, paths } from "@/lib/routes";
+import { site } from "@/content/site";
+import { Logo } from "@/components/ui/logo";
+import { CloseIcon, MenuIcon, PhoneIcon } from "@/components/ui/icons";
+import { LanguageSwitch } from "./language-switch";
+
+export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+  const [open, setOpen] = useState(false);
+  const home = localePath(locale);
+  const links = [
+    { href: localePath(locale, paths.services), label: dict.nav.services },
+    { href: `${home}#markat`, label: dict.nav.brands },
+    { href: `${home}#showroom`, label: dict.nav.gallery },
+    { href: `${home}#vleresimet`, label: dict.nav.reviews },
+    { href: localePath(locale, paths.contact), label: dict.nav.contact },
+  ];
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-line bg-bg text-ink">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent">
+        {dict.nav.skip}
+      </a>
+      <div className="page-x flex h-[var(--header-h)] items-center justify-between gap-6">
+        <Link href={home} className="shrink-0" aria-label={`${site.name}, ${dict.nav.menu}`}>
+          <Logo tone="dark" className="h-9 w-auto md:h-10" />
+        </Link>
+
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center gap-7 text-[0.95rem] font-medium text-ink">
+            {links.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="transition-colors hover:text-accent-ink">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="flex items-center gap-2 md:gap-3">
+          <LanguageSwitch locale={locale} className="hidden sm:flex" />
+          <a href={site.contact.phoneHref} className="btn btn-gold !min-h-10 !px-4 text-sm">
+            <PhoneIcon className="size-4" />
+            <span className="hidden sm:inline">{site.contact.phoneDisplay}</span>
+            <span className="sm:hidden">{dict.nav.call}</span>
+          </a>
+          <button
+            type="button"
+            className="grid size-10 place-items-center rounded-full text-ink lg:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <CloseIcon className="size-6" /> : <MenuIcon className="size-6" />}
+            <span className="sr-only">{open ? dict.nav.close : dict.nav.menu}</span>
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <div id="mobile-menu" className="fixed inset-x-0 bottom-0 top-[var(--header-h)] z-40 overflow-y-auto bg-bg lg:hidden">
+          <nav aria-label="Mobile" className="page-x flex flex-col gap-1 py-6">
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="type-h3 border-b border-line py-4 text-ink"
+              >
+                {l.label}
+              </Link>
+            ))}
+            <LanguageSwitch locale={locale} className="mt-6" />
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}

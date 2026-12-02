@@ -1,0 +1,51 @@
+import Link from "next/link";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
+import { localePath, paths } from "@/lib/routes";
+import { site, whatsappLink } from "@/content/site";
+import { Logo } from "@/components/ui/logo";
+import { FacebookIcon, InstagramIcon } from "@/components/ui/icons";
+
+export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+  const year = new Date().getFullYear();
+  return (
+    <footer className="border-t border-line">
+      <div className="page-x grid grid-cols-12 gap-x-6 gap-y-10 py-14">
+        <div className="col-span-12 md:col-span-5">
+          <Logo tone="dark" className="h-11 w-auto" />
+          <p className="mt-6 max-w-sm text-muted">{dict.footer.tagline}</p>
+        </div>
+        <div className="col-span-12 sm:col-span-6 md:col-span-4">
+          <h2 className="type-label">{dict.contact.details}</h2>
+          <ul className="mt-4 space-y-2 text-muted">
+            <li><a href={site.contact.phoneHref} className="hover:text-ink">{site.contact.phoneDisplay}</a></li>
+            <li><a href={whatsappLink(dict.cta.whatsappText)} className="hover:text-ink">WhatsApp</a></li>
+            <li><a href={site.google.mapsUrl} className="hover:text-ink">{site.address.street}, {site.address.city}</a></li>
+          </ul>
+        </div>
+        <div className="col-span-12 sm:col-span-6 md:col-span-3">
+          <h2 className="type-label">{dict.contact.follow}</h2>
+          <ul className="mt-4 flex gap-2">
+            {site.socials.map((s) => (
+              <li key={s.id}>
+                <a href={s.href} aria-label={s.label} className="grid size-11 place-items-center rounded-full border border-line transition-colors hover:border-ink">
+                  {s.id === "instagram" ? <InstagramIcon className="size-5" /> : <FacebookIcon className="size-5" />}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <ul className="mt-6 space-y-2 text-muted">
+            <li><Link href={localePath(locale, paths.services)} className="hover:text-ink">{dict.nav.services}</Link></li>
+            <li><Link href={localePath(locale, paths.contact)} className="hover:text-ink">{dict.nav.contact}</Link></li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-line">
+        <div className="page-x type-small flex flex-col gap-2 py-5 text-muted sm:flex-row sm:justify-between">
+          <p>© {year} {site.name}. {dict.footer.rights}{site.registration ? ` NIPT ${site.registration}` : ""}</p>
+          <Link href={localePath(locale, paths.privacy)} className="hover:text-ink">{dict.footer.privacy}</Link>
+        </div>
+      </div>
+    </footer>
+  );
+}
