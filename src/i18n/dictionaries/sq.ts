@@ -38,9 +38,18 @@ const sq: Dictionary = {
   },
   hero: {
     title: "Kondicionerë Mitsubishi Electric, të montuar brenda 24 orësh.",
-    sub: "Shesim dhe montojmë Mitsubishi Electric, Hisense dhe Bruno për shtëpi, zyra dhe hotele në gjithë Shqipërinë. Ejani t'i shihni të ndezur në showroom-in tonë në Rrugën Karl Gega.",
+    sub: "Për shtëpi, zyra dhe hotele në gjithë Shqipërinë. Ejani t'i shihni të ndezur në showroom-in tonë në Rrugën Karl Gega.",
     rating: "4.9 nga 52 vlerësime në Google",
     proof: ["Garanci 5 vjet", "Montim brenda 24 orësh", "Shërbim në gjithë Shqipërinë"],
+    plate: {
+      label: "Alpha Klima në shkurt",
+      items: [
+        { k: "Montim", v: "24 orë", note: "nga porosia" },
+        { k: "Garanci", v: "5 vjet", note: "për çdo montim" },
+        { k: "Google", v: "4.9", note: "52 vlerësime" },
+        { k: "Showroom", v: "Karl Gega", note: "Tiranë" },
+      ],
+    },
     videoLabel: "Një dhomë ngrënieje e ftohur nga një kondicioner kasetë në tavan",
   },
   video: { pause: "Ndalo videon", play: "Luaj videon" },

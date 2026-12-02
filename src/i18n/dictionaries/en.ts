@@ -36,9 +36,18 @@ const en = {
   },
   hero: {
     title: "Mitsubishi Electric air conditioning, installed within 24 hours.",
-    sub: "We sell and install Mitsubishi Electric, Hisense and Bruno for homes, offices and hotels across Albania. Come and see them switched on in our showroom on Rruga Karl Gega.",
+    sub: "For homes, offices and hotels across Albania. Come and see them switched on in our showroom on Rruga Karl Gega.",
     rating: "4.9 from 52 Google reviews",
     proof: ["5-year warranty", "Installation within 24 hours", "Service across Albania"],
+    plate: {
+      label: "Alpha Klima at a glance",
+      items: [
+        { k: "Installation", v: "24 h", note: "from your order" },
+        { k: "Warranty", v: "5 yrs", note: "on every install" },
+        { k: "Google", v: "4.9", note: "52 reviews" },
+        { k: "Showroom", v: "Karl Gega", note: "Tirana" },
+      ],
+    },
     videoLabel: "A dining room cooled by a ceiling cassette air conditioner",
   },
   video: { pause: "Pause video", play: "Play video" },

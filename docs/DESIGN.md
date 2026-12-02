@@ -132,3 +132,7 @@ Each new section uses a form no other section uses, so the page stops reading as
 - Install was a grid of identical check-icon cards; it is now a numbered sequence, because installation is a sequence.
 
 Audit fixes: focus ring now accent-ink (gold was ~2.2:1 on white), white on photos and video; form fields keep the ring; the select has its own label; pointer cursor on buttons, selects and option labels; desktop nav links 44px tall; video button 44px; hover-zoom durations moved onto the 300ms token.
+
+## v5 (2 Dec 2026): hero redesign
+
+The hero no longer puts a headline and two buttons over a darkened video (the most common template). The promise is set on white, the clip sits in its own frame below, and a nameplate modelled on the rating plate every unit carries overlaps the frame's lower edge. It holds the four facts people ask first: installation in 24 hours, 5-year warranty, 4.9 on Google from 52 reviews (linked), showroom on Karl Gega. Four small screw heads at its corners are the one tactile detail. The four-numbers band was removed from the home page because the plate now carries those facts, which also shortens the page.

@@ -12,13 +12,15 @@ type Props = {
   playLabel: string;
   className?: string;
   priority?: boolean;
+  /** Put the pause control top-right when something overlaps the bottom of the frame. */
+  controlsTop?: boolean;
 };
 
 /**
  * Muted, looping stock clip with a visible pause control. Loads when it comes
  * near the viewport; visitors who prefer reduced motion see the poster.
  */
-export function VideoFrame({ video, label, pauseLabel, playLabel, className = "", priority = false }: Props) {
+export function VideoFrame({ video, label, pauseLabel, playLabel, className = "", priority = false, controlsTop = false }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
   const [userPaused, setUserPaused] = useState(false);
@@ -72,7 +74,7 @@ export function VideoFrame({ video, label, pauseLabel, playLabel, className = ""
       <button
         type="button"
         onClick={toggle}
-        className="absolute right-3 bottom-3 z-20 grid size-11 place-items-center rounded-full bg-bg/90 text-ink shadow-float transition-transform duration-150 active:scale-95 focus-visible:outline-offset-0 focus-visible:outline-ink"
+        className={`absolute right-3 ${controlsTop ? "top-3" : "bottom-3"} z-20 grid size-11 place-items-center rounded-full bg-bg/90 text-ink shadow-float transition-transform duration-150 active:scale-95 focus-visible:outline-offset-0 focus-visible:outline-ink`}
       >
         {playing ? <PauseIcon className="size-4" /> : <PlayIcon className="size-4" />}
         <span className="sr-only">{playing ? pauseLabel : playLabel}</span>
