@@ -1,47 +1,56 @@
+import Link from "next/link";
+import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { localePath, paths } from "@/lib/routes";
 import { site } from "@/content/site";
-import { reviews } from "@/content/reviews";
+import { reviews, type Review } from "@/content/reviews";
 import { StarIcon } from "@/components/ui/icons";
+import { SectionHead } from "@/components/ui/section-head";
 
-/** Real Google reviews, quoted as written, with a link to all of them. */
-export function Reviews({ dict }: { dict: Dictionary }) {
+export function Stars({ size = "size-4" }: { size?: string }) {
+  return (
+    <span className="flex text-accent" aria-label="5/5">
+      {[0, 1, 2, 3, 4].map((i) => (
+        <StarIcon key={i} className={size} />
+      ))}
+    </span>
+  );
+}
+
+export function ReviewCard({ r, source }: { r: Review; source: string }) {
+  return (
+    <li className="flex flex-col rounded-[var(--radius-md)] border border-line p-7">
+      <Stars />
+      <blockquote lang={r.lang} className="mt-5 flex-1 text-[1.05rem] leading-relaxed">“{r.text}”</blockquote>
+      <p className="type-small mt-6 border-t border-line pt-4 text-muted">
+        <span className="font-semibold text-ink">{r.name}</span>, {source}
+      </p>
+    </li>
+  );
+}
+
+/** The rating on the axis, three equal review cards, the way to all of them. */
+export function Reviews({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const t = dict.reviews;
+  const picked = ["Grejdi A.", "saviola B.", "Ersi P."].map((n) => reviews.find((r) => r.name === n)!).filter(Boolean);
   return (
     <section id="vleresimet" aria-labelledby="reviews-title" className="section-y border-t border-line">
-      <div className="page-x grid grid-cols-12 gap-x-6 gap-y-12">
-        <div className="col-span-12 lg:col-span-4">
-          <div className="lg:sticky lg:top-[calc(var(--header-h)+2.5rem)]">
-            <h2 id="reviews-title" className="type-h2">{t.title}</h2>
-            <p className="mt-6 flex items-center gap-3">
-              <span className="type-h2 type-num">{site.google.rating}</span>
-              <span className="flex text-accent" aria-hidden="true">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <StarIcon key={i} className="size-5" />
-                ))}
-              </span>
-            </p>
-            <p className="mt-2 text-muted">{t.sub}</p>
-            <a href={site.google.reviewsUrl} className="btn btn-line mt-8">{t.all}</a>
+      <div className="page-x">
+        <SectionHead id="reviews-title" title={t.title}>
+          <div className="mt-8 flex flex-col items-center">
+            <span className="text-[clamp(3rem,2rem+3vw,4.5rem)] leading-none font-extrabold tracking-[-0.05em] [font-stretch:118%] type-num">{site.google.rating}</span>
+            <span className="mt-3"><Stars size="size-5" /></span>
+            <p className="type-small mt-2 text-muted">{t.sub}</p>
           </div>
-        </div>
-
-        <ul className="col-span-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
-          {reviews.map((r) => (
-            <li key={r.name} className="flex flex-col border-t border-line pt-6">
-              <span className="flex text-accent" aria-label="5/5">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <StarIcon key={i} className="size-4" />
-                ))}
-              </span>
-              <blockquote lang={r.lang} className="mt-4 flex-1 text-[1.02rem] leading-relaxed">
-                “{r.text}”
-              </blockquote>
-              <p className="type-small mt-5 text-muted">
-                <span className="font-semibold text-ink">{r.name}</span>, {t.source}
-              </p>
-            </li>
+        </SectionHead>
+        <ul className="mt-14 grid gap-6 md:grid-cols-3">
+          {picked.map((r) => (
+            <ReviewCard key={r.name} r={r} source={t.source} />
           ))}
         </ul>
+        <div className="mt-12 flex justify-center">
+          <Link href={localePath(locale, paths.reviews)} className="btn btn-line">{t.more}</Link>
+        </div>
       </div>
     </section>
   );

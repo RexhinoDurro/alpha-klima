@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { whatsappLink } from "@/content/site";
 import { WhatsAppIcon } from "@/components/ui/icons";
+import { SectionHead } from "@/components/ui/section-head";
 
 const OPTIONS = [1, 2, 3, 4, 5, 6, 7] as const;
 
@@ -19,15 +20,12 @@ export function Rooms({ dict }: { dict: Dictionary }) {
 
   return (
     <section id="dhomat" aria-labelledby="rooms-title" className="section-y border-t border-line">
-      <div className="page-x grid grid-cols-12 gap-x-6 gap-y-10">
-        <div className="col-span-12 lg:col-span-4">
-          <h2 id="rooms-title" className="type-h2">{t.title}</h2>
-          <p className="type-lead mt-6 text-muted">{t.sub}</p>
-        </div>
+      <div className="page-x">
+        <SectionHead id="rooms-title" title={t.title} sub={t.sub} />
 
-        <div className="col-span-12 lg:col-span-7 lg:col-start-6">
+        <div className="mx-auto mt-14 max-w-[48rem] text-center">
           <fieldset>
-            <legend className="type-label">{t.label}</legend>
+            <legend className="type-label mx-auto">{t.label}</legend>
             <div className="mt-4 grid grid-cols-7 gap-2">
               {OPTIONS.map((o) => (
                 <label key={o} className="cursor-pointer">
@@ -66,7 +64,7 @@ export function Rooms({ dict }: { dict: Dictionary }) {
               {shown} {t.indoor}, 1 {t.outdoor}
             </p>
             <h3 className="type-h3 mt-6">{result.title}</h3>
-            <p className="mt-2 max-w-[56ch] text-muted">{result.text.replace("{n}", String(n))}</p>
+            <p className="mx-auto mt-2 max-w-[56ch] text-muted">{result.text.replace("{n}", String(n))}</p>
             <a href={whatsappLink(t.ctaText.replace("{n}", n > 6 ? "6+" : String(n)))} className="btn btn-dark mt-6">
               <WhatsAppIcon className="size-5" />
               {t.cta}

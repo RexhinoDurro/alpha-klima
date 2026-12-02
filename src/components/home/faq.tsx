@@ -3,6 +3,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { whatsappLink } from "@/content/site";
 import { JsonLd } from "@/components/ui/json-ld";
 import styles from "./faq.module.css";
+import { SectionHead } from "@/components/ui/section-head";
 
 /**
  * Questions as a hairline list of native disclosures, the title held in a
@@ -11,7 +12,7 @@ import styles from "./faq.module.css";
 export function Faq({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const t = dict.faq;
   return (
-    <section aria-labelledby="faq-title" className="section-y-sm border-t border-line">
+    <section aria-labelledby="faq-title" className="section-y border-t border-line">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -24,16 +25,9 @@ export function Faq({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           })),
         }}
       />
-      <div className="page-x grid grid-cols-12 gap-x-4 md:gap-x-6">
-        <div className="col-span-12 lg:col-span-5">
-          <div className="lg:sticky lg:top-[calc(var(--header-h)+2.5rem)]">
-            <h2 id="faq-title" className="type-h2 max-w-[12ch]">{t.title}</h2>
-            <a href={whatsappLink(dict.cta.whatsappText)} className="mt-8 inline-block text-lg font-semibold underline decoration-1 underline-offset-[6px] hover:decoration-2">
-              {dict.cta.whatsapp}
-            </a>
-          </div>
-        </div>
-        <div className="col-span-12 mt-12 border-t border-line md:mt-16 lg:col-span-7 lg:col-start-6 lg:mt-0">
+      <div className="page-x">
+        <SectionHead id="faq-title" title={t.title} />
+        <div className="mx-auto mt-12 max-w-[52rem] border-t border-line">
           {t.items.map((item) => (
             <details key={item.q} className={`faq ${styles.item}`}>
               <summary className={`type-h3 ${styles.summary}`}>
@@ -48,6 +42,9 @@ export function Faq({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               </div>
             </details>
           ))}
+        </div>
+        <div className="mt-10 flex justify-center">
+          <a href={whatsappLink(dict.cta.whatsappText)} className="btn btn-line">{dict.cta.whatsapp}</a>
         </div>
       </div>
     </section>

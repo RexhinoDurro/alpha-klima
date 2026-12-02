@@ -8,6 +8,7 @@ const en = {
       services: "Air conditioner sales, installation and service",
       products: "Air conditioners: Mitsubishi Electric, Hisense, Bruno",
       about: "Alpha Klima showroom in Tirana",
+      reviews: "Alpha Klima reviews: 4.9 from 52 on Google",
       contact: "Contact and free quote",
       privacy: "Privacy",
       notFound: "Page not found",
@@ -34,13 +35,32 @@ const en = {
     directions: "Get directions",
   },
   hero: {
-    title: "Mitsubishi Electric air conditioners in Tirana, installed within 24 hours.",
+    title: "Mitsubishi Electric air conditioning, installed within 24 hours.",
     sub: "We sell and install Mitsubishi Electric, Hisense and Bruno for homes, offices and hotels across Albania. Come and see them switched on in our showroom on Rruga Karl Gega.",
     rating: "4.9 from 52 Google reviews",
     proof: ["5-year warranty", "Installation within 24 hours", "Service across Albania"],
     videoLabel: "A dining room cooled by a ceiling cassette air conditioner",
   },
   video: { pause: "Pause video", play: "Play video" },
+  strip: { label: "Brands we sell and install" },
+  needs: {
+    title: "What do you need today?",
+    sub: "Start from your situation. Each option opens the page with everything you need to know.",
+    items: [
+      { title: "A new air conditioner", text: "See the models, choose the power for your room and get it installed within 24 hours.", href: "products", photo: "/photos/mitsubishi-ln-red-white.webp", alt: "Red and white Mitsubishi Electric LN units in the showroom", action: "See the models" },
+      { title: "My unit has a problem", text: "It doesn't cool, it smells or it drips. Cleaning, gas refill and repair, often solved by phone.", href: "service:gaz-riparim", photo: "/photos/outdoor-unit-mitsubishi.webp", alt: "A Mitsubishi Electric outdoor unit", action: "Repair and gas" },
+      { title: "Several rooms or a business", text: "Multi-split for the whole home, cassette, VRF and chiller systems for offices and hotels.", href: "service:biznese", photo: "/photos/shop-window-services.webp", alt: "Shop window listing wall, floor, column, cassette, chiller and VRF systems", action: "Systems for business" },
+    ],
+  },
+  why: {
+    title: "Why customers choose Alpha Klima",
+    items: [
+      { title: "You see it switched on before you buy", text: "Our showroom has the units on the wall and running, so you compare finish and noise yourself.", proof: { kind: "photo", src: "/photos/mitsubishi-showroom-track.webp", alt: "A white Mitsubishi Electric unit lit in the showroom" } },
+      { title: "Installed within 24 hours", text: "Order today, and the same team usually installs it the same day or the next.", proof: { kind: "review", quote: "Super! Montimi brenda 24h. Cilesi dhe shpejtesi ALPHA KLIMA", name: "Arlindo M., Google" } },
+      { title: "5-year warranty", text: "Written on our shop window and given with every unit we sell and install.", proof: { kind: "photo", src: "/photos/shop-window-services.webp", alt: "The shop window with Garanci 5 vjet" } },
+    ],
+  },
+
   pages: {
     products: {
       title: "Air conditioners in our showroom",
@@ -162,6 +182,9 @@ const en = {
   reviews: {
     title: "What customers write on Google",
     sub: "Rated 4.9 out of 5 from 52 reviews.",
+    pageSub: "What customers wrote about buying, installation, cleaning and repairs. Quoted as written on Google; names shortened.",
+    more: "All reviews",
+    featured: "From our Google reviews",
     all: "Read all reviews on Google",
     source: "Google review",
   },

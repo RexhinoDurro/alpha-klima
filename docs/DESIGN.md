@@ -1,4 +1,4 @@
-# Alpha Klima: design system and build spec (v1)
+# Alpha Klima: design system and build spec (v2, 2 Dec 2026)
 
 Same rules as the Direkt Marketing site (direktmarketingco/direktwebsite, docs/DESIGN.md),
 applied to an air-conditioning shop. Read fully before changing the site.
@@ -85,3 +85,26 @@ Title in columns 1 to 4 (sticky on desktop where the content is long), content i
   `src/content/media.ts`.
 - **Mockups** (`public/mockups`): Alpha Klima branded warranty card, business card and phone with
   a quote request, rendered from code with `scripts/mockups/build.py`.
+
+## 9. v2 changes (client review, 2 Dec 2026)
+
+- **Every navigation link is its own page:** Services (+ one page per service), Products,
+  Showroom, Reviews, Contact. No header link points to an anchor.
+- **Every home section answers one customer question** and has a different layout for it:
+  1. Hero: what and how fast (short headline on the video, call and WhatsApp)
+  2. Brand strip: which brands (endless marquee of brand names and models; official logo
+     files replace the names when the owner supplies them, `src/content/brands.ts`)
+  3. Needs: where do I start (three entry cards on real photos, each opening a page)
+  4. Why us: three reasons, each with real proof (a photo or a Google review)
+  5. Product: the Mitsubishi LN finish picker
+  6. Process: what happens after I call (four steps in a row, phone mockup)
+  7. Reviews: one featured review, three smaller ones, link to the Reviews page
+  8. Showroom: six photos in a 3-column grid, then the shop-front photo with directions
+  9. FAQ (short), then the quote form
+- **Photo grids:** every photo in a grid has the same ratio (4:3), 3 columns on laptop,
+  2 on tablet, 1 on phone. No mixed-size rails.
+- **Repetition budget:** "24h", "5 vjet" and the rating appear once each on the home page
+  above the footer form, in the section that proves them.
+- **Marquee:** the only looping motion on the site. Pauses on hover and focus; static for
+  reduced motion.
+- **Logos:** never redraw a manufacturer's logo. Use official files from the brand only.

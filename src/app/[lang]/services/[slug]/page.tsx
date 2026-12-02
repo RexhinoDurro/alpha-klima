@@ -13,6 +13,7 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { VideoFrame } from "@/components/ui/video-frame";
 import { PhoneIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { FinalCta } from "@/components/home/final-cta";
+import { SectionHead } from "@/components/ui/section-head";
 import styles from "@/components/home/faq.module.css";
 
 export function generateStaticParams() {
@@ -68,69 +69,69 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
         }}
       />
 
-      {/* Intro: the promise on the left, the real photo on the right. */}
-      <section aria-labelledby="page-title" className="pt-8 pb-16 md:pt-12 lg:pb-24">
+      {/* Intro on the axis: breadcrumb, title, sentence, actions, then the real photo. */}
+      <section aria-labelledby="page-title" className="pt-10 pb-20 md:pt-16 md:pb-28">
         <div className="page-x">
-          <nav aria-label="Breadcrumb" className="type-small text-muted">
+          <nav aria-label="Breadcrumb" className="type-small text-center text-muted">
             <Link href={localePath(locale, paths.services)} className="hover:text-ink hover:underline">{t.breadcrumb}</Link>
             <span aria-hidden="true"> / </span>
             <span className="text-ink">{svc.title[locale]}</span>
           </nav>
-          <div className="mt-8 grid grid-cols-12 items-end gap-x-6 gap-y-10">
-            <div className="col-span-12 lg:col-span-6">
-              <h1 id="page-title" className="type-h1 lg:text-[clamp(2.5rem,1rem+3.4vw,4.25rem)]">{svc.seoTitle[locale]}</h1>
-              <p className="type-lead mt-8 max-w-[46ch] text-muted">{svc.intro[locale]}</p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href={site.contact.phoneHref} className="btn btn-gold">
-                  <PhoneIcon className="size-5" />
-                  {dict.cta.call}
-                </a>
-                <a href={whatsappLink(`${dict.cta.whatsappText} (${svc.title[locale]})`)} className="btn btn-line">
-                  <WhatsAppIcon className="size-5" />
-                  WhatsApp
-                </a>
-              </div>
+          <div className="mx-auto mt-8 max-w-[52rem] text-center">
+            <h1 id="page-title" className="type-h1">{svc.seoTitle[locale]}</h1>
+            <p className="type-lead mx-auto mt-6 max-w-[56ch] text-muted">{svc.intro[locale]}</p>
+            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+              <a href={site.contact.phoneHref} className="btn btn-gold">
+                <PhoneIcon className="size-5" />
+                {dict.cta.call}
+              </a>
+              <a href={whatsappLink(`${dict.cta.whatsappText} (${svc.title[locale]})`)} className="btn btn-line">
+                <WhatsAppIcon className="size-5" />
+                WhatsApp
+              </a>
             </div>
-            <div className="relative col-span-12 aspect-[4/3] overflow-hidden rounded-[var(--radius-md)] bg-surface-2 lg:col-span-6">
-              <Image src={svc.photo} alt={svc.photoAlt[locale]} fill priority sizes="(min-width: 1024px) 48vw, 100vw" className="object-cover" />
-            </div>
+          </div>
+          <div className="relative mx-auto mt-14 aspect-[4/3] max-w-[64rem] overflow-hidden rounded-[var(--radius-md)] bg-surface-2 sm:aspect-[16/9]">
+            <Image src={svc.photo} alt={svc.photoAlt[locale]} fill priority sizes="(min-width: 1024px) 64rem, 100vw" className="object-cover" />
           </div>
         </div>
       </section>
 
-      {/* What is included + when you need it. */}
+      {/* What is included and when you need it: two equal columns. */}
       <section aria-labelledby="includes-title" className="section-y border-t border-line">
-        <div className="page-x grid grid-cols-12 gap-x-6 gap-y-12">
-          <div className="col-span-12 lg:col-span-5">
-            <h2 id="includes-title" className="type-h2">{t.includes}</h2>
-            <ol className="mt-10 border-t border-line">
+        <div className="page-x grid gap-6 lg:grid-cols-2">
+          <div className="rounded-[var(--radius-md)] border border-line p-7 sm:p-10">
+            <h2 id="includes-title" className="type-h3 text-center">{t.includes}</h2>
+            <ol className="mt-8 border-t border-line">
               {svc.includes[locale].map((item, i) => (
-                <li key={item} className="grid grid-cols-[2.5rem_1fr] border-b border-line py-4 text-lg">
+                <li key={item} className="grid grid-cols-[2.5rem_1fr] border-b border-line py-4 text-lg last:border-b-0">
                   <span className="type-num font-semibold text-accent-ink">{i + 1}</span>
                   <span>{item}</span>
                 </li>
               ))}
             </ol>
           </div>
-          <div className="col-span-12 lg:col-span-6 lg:col-start-7">
-            <h2 className="type-h3">{svc.signs.title[locale]}</h2>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-[var(--radius-md)] border border-line p-7 sm:p-10">
+            <h2 className="type-h3 text-center">{svc.signs.title[locale]}</h2>
+            <ul className="mt-8 border-t border-line">
               {svc.signs.items[locale].map((item) => (
-                <li key={item} className="rounded-[var(--radius-sm)] border border-line p-5">{item}</li>
+                <li key={item} className="border-b border-line py-4 text-lg last:border-b-0">{item}</li>
               ))}
             </ul>
-            {video ? (
-              <VideoFrame video={video} label={svc.photoAlt[locale]} pauseLabel={dict.video.pause} playLabel={dict.video.play} className="mt-8 aspect-[16/9] rounded-[var(--radius-md)]" />
-            ) : null}
           </div>
         </div>
+        {video ? (
+          <div className="page-x mt-6">
+            <VideoFrame video={video} label={svc.photoAlt[locale]} pauseLabel={dict.video.pause} playLabel={dict.video.play} className="mx-auto aspect-[16/9] max-w-[64rem] rounded-[var(--radius-md)]" />
+          </div>
+        ) : null}
       </section>
 
       {svc.gallery.length ? (
-        <section aria-label={t.photos} className="section-y-sm border-t border-line">
-          <ul className="page-x grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+        <section aria-label={t.photos} className="section-y border-t border-line">
+          <ul className="page-x flex flex-wrap justify-center gap-6">
             {svc.gallery.map((g) => (
-              <li key={g.src} className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-md)] bg-surface-2">
+              <li key={g.src} className="relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-md)] bg-surface-2 sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
                 <Image src={g.src} alt={g.alt[locale]} fill sizes="(min-width: 768px) 33vw, 50vw" className="object-cover" />
               </li>
             ))}
@@ -139,10 +140,10 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
       ) : null}
 
       {/* Service FAQ */}
-      <section aria-labelledby="svc-faq-title" className="section-y-sm border-t border-line">
-        <div className="page-x grid grid-cols-12 gap-x-6">
-          <h2 id="svc-faq-title" className="type-h2 col-span-12 max-w-[14ch] lg:col-span-5">{t.faq}</h2>
-          <div className="col-span-12 mt-10 border-t border-line lg:col-span-7 lg:col-start-6 lg:mt-0">
+      <section aria-labelledby="svc-faq-title" className="section-y border-t border-line">
+        <div className="page-x">
+          <SectionHead id="svc-faq-title" title={t.faq} />
+          <div className="mx-auto mt-12 max-w-[52rem] border-t border-line">
             {svc.faqs.map((f) => (
               <details key={f.q.en} className={`faq ${styles.item}`}>
                 <summary className={`type-h3 ${styles.summary}`}>
@@ -157,17 +158,17 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
       </section>
 
       {/* Other services */}
-      <section aria-labelledby="others-title" className="section-y-sm border-t border-line">
+      <section aria-labelledby="others-title" className="section-y border-t border-line">
         <div className="page-x">
-          <h2 id="others-title" className="type-h3">{t.others}</h2>
-          <ul className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <SectionHead id="others-title" title={t.others} />
+          <ul className="mt-12 grid grid-cols-2 gap-6 lg:grid-cols-4">
             {others.map((o) => (
               <li key={o.slug}>
                 <Link href={localePath(locale, paths.service(o.slug))} className="group block">
                   <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-md)] bg-surface-2">
                     <Image src={o.photo} alt={o.photoAlt[locale]} fill sizes="(min-width: 1024px) 24vw, 50vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
                   </div>
-                  <p className="mt-3 font-bold [font-stretch:108%] group-hover:underline">{o.title[locale]}</p>
+                  <p className="mt-4 text-center font-bold [font-stretch:108%] group-hover:underline">{o.title[locale]}</p>
                 </Link>
               </li>
             ))}

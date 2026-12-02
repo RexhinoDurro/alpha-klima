@@ -10,12 +10,12 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
   const year = new Date().getFullYear();
   return (
     <footer className="border-t border-line">
-      <div className="page-x grid grid-cols-12 gap-x-6 gap-y-10 py-14">
-        <div className="col-span-12 md:col-span-5">
+      <div className="page-x grid gap-x-6 gap-y-10 py-16 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
           <Logo tone="dark" className="h-11 w-auto" />
           <p className="mt-6 max-w-sm text-muted">{dict.footer.tagline}</p>
         </div>
-        <div className="col-span-12 sm:col-span-6 md:col-span-4">
+        <div>
           <h2 className="type-label">{dict.contact.details}</h2>
           <ul className="mt-4 space-y-2 text-muted">
             <li><a href={site.contact.phoneHref} className="hover:text-ink">{site.contact.phoneDisplay}</a></li>
@@ -23,7 +23,7 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
             <li><a href={site.google.mapsUrl} className="hover:text-ink">{site.address.street}, {site.address.city}</a></li>
           </ul>
         </div>
-        <div className="col-span-12 sm:col-span-6 md:col-span-3">
+        <div>
           <h2 className="type-label">{dict.contact.follow}</h2>
           <ul className="mt-4 flex gap-2">
             {site.socials.map((s) => (
@@ -34,10 +34,14 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
               </li>
             ))}
           </ul>
-          <ul className="mt-6 space-y-2 text-muted">
+        </div>
+        <div>
+          <h2 className="type-label">{dict.nav.menu}</h2>
+          <ul className="mt-4 space-y-2 text-muted">
             <li><Link href={localePath(locale, paths.services)} className="hover:text-ink">{dict.nav.services}</Link></li>
             <li><Link href={localePath(locale, paths.products)} className="hover:text-ink">{dict.nav.products}</Link></li>
             <li><Link href={localePath(locale, paths.about)} className="hover:text-ink">{dict.nav.about}</Link></li>
+            <li><Link href={localePath(locale, paths.reviews)} className="hover:text-ink">{dict.nav.reviews}</Link></li>
             <li><Link href={localePath(locale, paths.contact)} className="hover:text-ink">{dict.nav.contact}</Link></li>
           </ul>
         </div>

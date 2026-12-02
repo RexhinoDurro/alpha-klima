@@ -17,7 +17,7 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
     { href: localePath(locale, paths.services), label: dict.nav.services },
     { href: localePath(locale, paths.products), label: dict.nav.products },
     { href: localePath(locale, paths.about), label: dict.nav.about },
-    { href: `${home}#vleresimet`, label: dict.nav.reviews },
+    { href: localePath(locale, paths.reviews), label: dict.nav.reviews },
     { href: localePath(locale, paths.contact), label: dict.nav.contact },
   ];
 
@@ -37,8 +37,8 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent">
         {dict.nav.skip}
       </a>
-      <div className="page-x flex h-[var(--header-h)] items-center justify-between gap-6">
-        <Link href={home} className="shrink-0" aria-label={`${site.name}, ${dict.nav.menu}`}>
+      <div className="page-x grid h-[var(--header-h)] grid-cols-[1fr_auto] items-center gap-6 lg:grid-cols-[1fr_auto_1fr]">
+        <Link href={home} className="shrink-0 justify-self-start" aria-label={`${site.name}, ${dict.nav.menu}`}>
           <Logo tone="dark" className="h-9 w-auto md:h-10" />
         </Link>
 
@@ -54,7 +54,7 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2 md:gap-3">
+        <div className="flex items-center justify-end gap-2 md:gap-3">
           <LanguageSwitch locale={locale} className="hidden sm:flex" />
           <a href={site.contact.phoneHref} className="btn btn-gold !min-h-10 !px-4 text-sm">
             <PhoneIcon className="size-4" />

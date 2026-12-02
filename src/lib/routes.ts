@@ -6,6 +6,7 @@ export const paths = {
   service: (slug: string) => `/services/${slug}`,
   products: "/products",
   about: "/about",
+  reviews: "/reviews",
   contact: "/contact",
   privacy: "/privacy",
 } as const;

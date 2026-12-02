@@ -4,14 +4,13 @@ import { pageMetadata } from "@/lib/metadata";
 import { businessSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Hero } from "@/components/home/hero";
-import { Warranty } from "@/components/home/warranty";
-import { LocalNav } from "@/components/home/local-nav";
 import { LnFinish } from "@/components/home/ln-finish";
-import { Rooms } from "@/components/home/rooms";
-import { ServiceCards } from "@/components/home/service-cards";
-import { PhotoRail } from "@/components/home/photo-rail";
-import { ProductsPreview } from "@/components/home/products-preview";
 import { Visit } from "@/components/home/visit";
+import { BrandStrip } from "@/components/home/brand-strip";
+import { Needs } from "@/components/home/needs";
+import { Why } from "@/components/home/why";
+import { Process } from "@/components/home/process";
+import { Gallery } from "@/components/home/gallery";
 import { Reviews } from "@/components/home/reviews";
 import { Faq } from "@/components/home/faq";
 import { FinalCta } from "@/components/home/final-cta";
@@ -30,14 +29,13 @@ export default async function HomePage() {
     <>
       <JsonLd data={businessSchema(locale, dict)} />
       <Hero dict={dict} />
-      <LocalNav dict={dict} />
-      <PhotoRail locale={locale} dict={dict} />
-      <ServiceCards locale={locale} dict={dict} />
+      <BrandStrip dict={dict} />
+      <Needs locale={locale} dict={dict} />
+      <Why dict={dict} />
       <LnFinish dict={dict} />
-      <ProductsPreview locale={locale} dict={dict} />
-      <Rooms dict={dict} />
-      <Warranty dict={dict} />
-      <Reviews dict={dict} />
+      <Process dict={dict} />
+      <Reviews locale={locale} dict={dict} />
+      <Gallery locale={locale} dict={dict} />
       <Visit dict={dict} />
       <Faq locale={locale} dict={dict} />
       <FinalCta locale={locale} dict={dict} />

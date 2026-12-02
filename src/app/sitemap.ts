@@ -10,6 +10,7 @@ const pages: { path: string; priority: number }[] = [
   ...serviceSlugs.map((slug) => ({ path: paths.service(slug), priority: 0.8 })),
   { path: paths.products, priority: 0.8 },
   { path: paths.about, priority: 0.6 },
+  { path: paths.reviews, priority: 0.6 },
   { path: paths.contact, priority: 0.8 },
   { path: paths.privacy, priority: 0.2 },
 ];

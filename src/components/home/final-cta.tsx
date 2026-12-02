@@ -2,36 +2,37 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { site, whatsappLink } from "@/content/site";
 import { QuoteForm } from "@/components/forms/quote-form";
+import { SectionHead } from "@/components/ui/section-head";
+import { ClockIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/ui/icons";
 
-/** Closes every page: the direct lines on the left, the quote form on the right. No band, hairline only. */
+/** Closes every page: centered header, then two equal columns (direct lines | form). */
 export function FinalCta({ locale, dict, source = "home" }: { locale: Locale; dict: Dictionary; source?: string }) {
   const t = dict.contact;
   const lines = [
-    { label: t.phone, value: site.contact.phoneDisplay, href: site.contact.phoneHref },
-    { label: "WhatsApp", value: site.contact.phoneDisplay, href: whatsappLink(dict.cta.whatsappText) },
-    { label: t.address, value: `${site.address.street}, ${site.address.city}`, href: site.google.mapsUrl },
-    { label: t.hours, value: t.hoursValue, href: null },
+    { icon: PhoneIcon, label: t.phone, value: site.contact.phoneDisplay, href: site.contact.phoneHref },
+    { icon: WhatsAppIcon, label: "WhatsApp", value: site.contact.phoneDisplay, href: whatsappLink(dict.cta.whatsappText) },
+    { icon: PinIcon, label: t.address, value: `${site.address.street}, ${site.address.city}`, href: site.google.mapsUrl },
+    { icon: ClockIcon, label: t.hours, value: t.hoursValue, href: null },
   ];
-
   return (
     <section id="oferta" aria-labelledby="final-cta-title" className="section-y border-t border-line">
-      <div className="page-x grid grid-cols-12 items-start gap-x-6 gap-y-12">
-        <div className="col-span-12 lg:col-span-5">
-          <h2 id="final-cta-title" className="type-h2">{t.title}</h2>
-          <p className="type-lead mt-6 max-w-[38ch] text-muted">{t.sub}</p>
-          <dl className="mt-10 border-t border-line">
-            {lines.map((l) => (
-              <div key={l.label} className="grid grid-cols-[9rem_1fr] gap-4 border-b border-line py-4">
-                <dt className="text-muted">{l.label}</dt>
-                <dd className="font-semibold">
-                  {l.href ? <a href={l.href} className="hover:underline">{l.value}</a> : l.value}
-                </dd>
-              </div>
+      <div className="page-x">
+        <SectionHead id="final-cta-title" title={t.title} sub={t.sub} />
+        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+          <ul className="flex flex-col justify-between gap-2 rounded-[var(--radius-md)] border border-line p-6 sm:p-8">
+            {lines.map(({ icon: Icon, label, value, href }) => (
+              <li key={label} className="flex items-start gap-4 border-b border-line py-5 last:border-b-0">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line"><Icon className="size-5" /></span>
+                <div>
+                  <p className="type-small text-muted">{label}</p>
+                  {href ? <a href={href} className="text-lg font-semibold hover:underline">{value}</a> : <p className="text-lg font-semibold">{value}</p>}
+                </div>
+              </li>
             ))}
-          </dl>
-        </div>
-        <div className="col-span-12 rounded-[var(--radius-md)] border border-line p-5 sm:p-8 lg:col-span-6 lg:col-start-7">
-          <QuoteForm locale={locale} dict={dict} source={source} />
+          </ul>
+          <div className="rounded-[var(--radius-md)] border border-line p-6 sm:p-8">
+            <QuoteForm locale={locale} dict={dict} source={source} />
+          </div>
         </div>
       </div>
     </section>

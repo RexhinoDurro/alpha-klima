@@ -7,8 +7,10 @@ import { businessSchema } from "@/lib/schema";
 import { site } from "@/content/site";
 import { realPhotos } from "@/content/media";
 import { JsonLd } from "@/components/ui/json-ld";
+import { SectionHead } from "@/components/ui/section-head";
 import { PageIntro } from "@/components/home/page-intro";
 import { Reviews } from "@/components/home/reviews";
+import { Gallery } from "@/components/home/gallery";
 import { Visit } from "@/components/home/visit";
 import { FinalCta } from "@/components/home/final-cta";
 
@@ -22,68 +24,55 @@ export default async function AboutPage() {
   const locale = await getLocale();
   const dict = await getDictionary(locale);
   const t = dict.pages.about;
-  const [a, b, c, ...rest] = realPhotos;
+  const lead = realPhotos.slice(0, 3);
   return (
     <>
       <JsonLd data={businessSchema(locale, dict)} />
       <PageIntro title={t.title} sub={t.sub} />
 
-      {/* Three real photos, uneven: the shop, the showroom wall, an installation. */}
-      <section aria-label={t.galleryTitle} className="pb-16 lg:pb-24">
-        <div className="page-x grid grid-cols-12 gap-3 md:gap-4">
-          {[a, b, c].map((p, i) => (
-            <figure key={p.src} className={`relative overflow-hidden rounded-[var(--radius-md)] bg-surface-2 ${i === 0 ? "col-span-12 aspect-[4/3] md:col-span-7 md:row-span-2 md:aspect-auto" : "col-span-6 aspect-[4/5] md:col-span-5 md:aspect-[16/11]"}`}>
-              <Image src={p.src} alt={p.caption[locale]} fill priority={i === 0} sizes={i === 0 ? "(min-width: 768px) 58vw, 100vw" : "(min-width: 768px) 42vw, 50vw"} className="object-cover" />
-            </figure>
+      <section aria-label={t.galleryTitle} className="pb-20 md:pb-28">
+        <ul className="page-x grid gap-6 md:grid-cols-3">
+          {lead.map((p, i) => (
+            <li key={p.src} className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-md)] bg-surface-2">
+              <Image src={p.src} alt={p.caption[locale]} fill priority={i === 0} sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <section aria-labelledby="story-title" className="section-y border-t border-line">
-        <div className="page-x grid grid-cols-12 gap-x-6 gap-y-12">
-          <h2 id="story-title" className="type-h2 col-span-12 lg:col-span-4">{t.storyTitle}</h2>
-          <ol className="col-span-12 lg:col-span-7 lg:col-start-6">
-            {t.story.map((p) => (
-              <li key={p} className="type-statement border-t border-line py-8 first:border-t-0 first:pt-0">{p}</li>
+        <div className="page-x">
+          <SectionHead id="story-title" title={t.storyTitle} />
+          <ol className="mt-14 grid gap-6 md:grid-cols-3">
+            {t.story.map((p, i) => (
+              <li key={p} className="rounded-[var(--radius-md)] border border-line p-8 text-center">
+                <span className="type-num mx-auto grid size-11 place-items-center rounded-full border border-ink font-bold">{i + 1}</span>
+                <p className="mt-6 text-lg leading-relaxed">{p}</p>
+              </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section aria-labelledby="numbers-title" className="section-y-sm border-t border-line">
+      <section aria-labelledby="numbers-title" className="section-y border-t border-line">
         <div className="page-x">
-          <h2 id="numbers-title" className="sr-only">{t.numbersTitle}</h2>
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+          <SectionHead id="numbers-title" title={t.numbersTitle} />
+          <ul className="mt-14 grid grid-cols-2 gap-6 lg:grid-cols-4">
             {t.numbers.map((n) => (
-              <li key={n.label} className="border-t-2 border-ink pt-5">
-                <p className="type-h2 type-num">{n.value}</p>
-                <p className="mt-3 text-muted">{n.label}</p>
+              <li key={n.label} className="rounded-[var(--radius-md)] border border-line p-7 text-center">
+                <p className="type-num text-[clamp(2.5rem,1.8rem+2.4vw,4rem)] leading-none font-extrabold tracking-[-0.04em] [font-stretch:118%]">{n.value}</p>
+                <p className="mt-4 text-muted">{n.label}</p>
               </li>
             ))}
           </ul>
-          <p className="type-small mt-8 text-muted">
-            <a href={site.google.reviewsUrl} className="underline underline-offset-4">Google</a>, 2.12.2026
+          <p className="type-small mt-8 text-center text-muted">
+            <a href={site.google.reviewsUrl} className="underline underline-offset-4">Google Maps</a>, 2.12.2026
           </p>
         </div>
       </section>
 
-      <section aria-labelledby="gallery-title" className="section-y-sm border-t border-line">
-        <div className="page-x">
-          <h2 id="gallery-title" className="type-h2">{t.galleryTitle}</h2>
-          <ul className="mt-10 columns-2 gap-3 md:columns-3 md:gap-4">
-            {rest.map((p) => (
-              <li key={p.src} className="mb-3 break-inside-avoid md:mb-4">
-                <figure>
-                  <Image src={p.src} alt={p.caption[locale]} width={800} height={1000} sizes="(min-width: 768px) 33vw, 50vw" className="h-auto w-full rounded-[var(--radius-md)] bg-surface-2" />
-                  <figcaption className="type-small mt-2 text-muted">{p.caption[locale]}</figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <Reviews dict={dict} />
+      <Gallery locale={locale} dict={dict} count={9} link={false} />
+      <Reviews locale={locale} dict={dict} />
       <Visit dict={dict} />
       <FinalCta locale={locale} dict={dict} source="about" />
     </>

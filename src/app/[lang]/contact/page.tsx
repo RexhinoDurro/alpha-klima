@@ -7,7 +7,6 @@ import { site } from "@/content/site";
 import { JsonLd } from "@/components/ui/json-ld";
 import { PageIntro } from "@/components/home/page-intro";
 import { FinalCta } from "@/components/home/final-cta";
-import { Showroom } from "@/components/home/showroom";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -23,7 +22,7 @@ export default async function ContactPage() {
       <JsonLd data={businessSchema(locale, dict)} />
       <PageIntro title={dict.contact.title} sub={dict.contact.sub} />
       <FinalCta locale={locale} dict={dict} source="contact" />
-      <section aria-label={dict.contact.mapTitle} className="page-x">
+      <section aria-label={dict.contact.mapTitle} className="page-x pb-20">
         <iframe
           title={dict.contact.mapTitle}
           src={site.google.embedUrl}
@@ -32,7 +31,6 @@ export default async function ContactPage() {
           className="block h-[420px] w-full rounded-[var(--radius-md)] border border-line md:h-[520px]"
         />
       </section>
-      <Showroom dict={dict} />
     </>
   );
 }

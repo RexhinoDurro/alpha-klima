@@ -10,6 +10,7 @@ const sq: Dictionary = {
       services: "Shitje, montim dhe servis kondicionerësh",
       products: "Kondicionerë Mitsubishi Electric, Hisense dhe Bruno",
       about: "Showroom-i Alpha Klima në Tiranë",
+      reviews: "Vlerësimet e Alpha Klima: 4.9 nga 52 në Google",
       contact: "Kontakt dhe ofertë falas",
       privacy: "Privatësia",
       notFound: "Faqja nuk u gjet",
@@ -36,13 +37,32 @@ const sq: Dictionary = {
     directions: "Merr udhëzimet",
   },
   hero: {
-    title: "Kondicionerë Mitsubishi Electric në Tiranë, të montuar brenda 24 orësh.",
+    title: "Kondicionerë Mitsubishi Electric, të montuar brenda 24 orësh.",
     sub: "Shesim dhe montojmë Mitsubishi Electric, Hisense dhe Bruno për shtëpi, zyra dhe hotele në gjithë Shqipërinë. Ejani t'i shihni të ndezur në showroom-in tonë në Rrugën Karl Gega.",
     rating: "4.9 nga 52 vlerësime në Google",
     proof: ["Garanci 5 vjet", "Montim brenda 24 orësh", "Shërbim në gjithë Shqipërinë"],
     videoLabel: "Një dhomë ngrënieje e ftohur nga një kondicioner kasetë në tavan",
   },
   video: { pause: "Ndalo videon", play: "Luaj videon" },
+  strip: { label: "Markat që shesim dhe montojmë" },
+  needs: {
+    title: "Çfarë ju duhet sot?",
+    sub: "Nisuni nga situata juaj. Çdo zgjedhje hap faqen me gjithçka që duhet të dini.",
+    items: [
+      { title: "Një kondicioner i ri", text: "Shihni modelet, zgjidhni fuqinë për dhomën dhe e montojmë brenda 24 orësh.", href: "products", photo: "/photos/mitsubishi-ln-red-white.webp", alt: "Kondicionerë Mitsubishi Electric LN të kuq dhe të bardhë në showroom", action: "Shihni modelet" },
+      { title: "Kondicioneri im ka problem", text: "Nuk ftoh, mban erë ose pikon. Pastrim, mbushje me gaz dhe riparim, shpesh të zgjidhura në telefon.", href: "service:gaz-riparim", photo: "/photos/outdoor-unit-mitsubishi.webp", alt: "Njësi e jashtme Mitsubishi Electric", action: "Riparim dhe gaz" },
+      { title: "Disa dhoma ose një biznes", text: "Multi-split për gjithë shtëpinë, sisteme kasetë, VRF dhe chiller për zyra dhe hotele.", href: "service:biznese", photo: "/photos/shop-window-services.webp", alt: "Vitrina me sistemet murale, tokësore, kollonë, kasetë, chiller dhe VRF", action: "Sisteme për biznese" },
+    ],
+  },
+  why: {
+    title: "Pse klientët zgjedhin Alpha Klima",
+    items: [
+      { title: "E shihni të ndezur para se ta blini", text: "Në showroom kondicionerët janë në mur dhe punojnë, që ta krahasoni vetë ngjyrën dhe zhurmën.", proof: { kind: "photo", src: "/photos/mitsubishi-showroom-track.webp", alt: "Kondicioner Mitsubishi Electric i bardhë i ndriçuar në showroom" } },
+      { title: "I montuar brenda 24 orësh", text: "Porositni sot, dhe i njëjti ekip zakonisht e monton brenda ditës ose të nesërmen.", proof: { kind: "review", quote: "Super! Montimi brenda 24h. Cilesi dhe shpejtesi ALPHA KLIMA", name: "Arlindo M., Google" } },
+      { title: "Garanci 5 vjet", text: "E shkruar në vitrinën tonë dhe e dhënë me çdo kondicioner që shesim dhe montojmë.", proof: { kind: "photo", src: "/photos/shop-window-services.webp", alt: "Vitrina e dyqanit me Garanci 5 vjet" } },
+    ],
+  },
+
   pages: {
     products: {
       title: "Kondicionerët në showroom-in tonë",
@@ -164,6 +184,9 @@ const sq: Dictionary = {
   reviews: {
     title: "Çfarë shkruajnë klientët në Google",
     sub: "Vlerësim 4.9 nga 5, nga 52 komente.",
+    pageSub: "Çfarë shkruajnë klientët për blerjen, montimin, pastrimin dhe riparimet. Të cituara siç janë në Google; emrat të shkurtuar.",
+    more: "Të gjitha vlerësimet",
+    featured: "Nga vlerësimet tona në Google",
     all: "Lexo të gjitha vlerësimet në Google",
     source: "Vlerësim në Google",
   },
