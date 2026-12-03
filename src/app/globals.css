@@ -322,3 +322,106 @@ details.faq summary::-webkit-details-marker {
 .marquee-track { animation: marquee 38s linear infinite; }
 .marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+.marquee[data-paused] .marquee-track { animation-play-state: paused; }
+
+/* ---------- Page frame: a technical-drawing grid (docs/DESIGN.md v6) ----------
+   Two hairlines run down the page at the content edges; every section starts on a
+   full-width rule, and a small cross marks where the lines meet. Tablet and up only. */
+:root { --frame-x: calc(max((100vw - 1280px) / 2, 0px) + 16px); }
+@media (width >= 768px) {
+  main#main {
+    background:
+      linear-gradient(var(--c-line), var(--c-line)) no-repeat var(--frame-x) 0 / 1px 100%,
+      linear-gradient(var(--c-line), var(--c-line)) no-repeat calc(100% - var(--frame-x)) 0 / 1px 100%;
+  }
+  main#main > section.border-t,
+  main#main > section.border-y { position: relative; }
+  main#main > section.border-t::before,
+  main#main > section.border-t::after,
+  main#main > section.border-y::before,
+  main#main > section.border-y::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    width: 11px;
+    height: 11px;
+    background:
+      linear-gradient(var(--c-ink), var(--c-ink)) center / 11px 1px no-repeat,
+      linear-gradient(var(--c-ink), var(--c-ink)) center / 1px 11px no-repeat;
+    pointer-events: none;
+  }
+  main#main > section.border-t::before, main#main > section.border-y::before { left: calc(var(--frame-x) - 5px); }
+  main#main > section.border-t::after, main#main > section.border-y::after { left: calc(100% - var(--frame-x) - 5px); }
+}
+
+/* ---------- Header state ---------- */
+.site-header { transition: box-shadow 200ms var(--ease-out); }
+.site-header[data-scrolled] { box-shadow: 0 6px 24px -12px rgb(14 15 17 / 0.18); }
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 8px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms var(--ease-out);
+}
+.nav-link:hover::after, .nav-link[aria-current="page"]::after { transform: scaleX(1); }
+
+/* ---------- Motion (docs/DESIGN.md v6) ----------
+   Content is visible by default; html.motion is set by MotionRoot only when JS runs
+   and the visitor has not asked for reduced motion. 300ms, ease-out, transform/opacity only. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: one load sequence. Frame settles, then the nameplate rises into place. */
+  @keyframes frame-in { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: none; } }
+  @keyframes plate-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  @keyframes rise-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .hero-frame { animation: frame-in 300ms var(--ease-out) 100ms both; }
+  .hero-plate { animation: plate-in 300ms var(--ease-out) 300ms both; }
+  .hero-actions { animation: rise-in 300ms var(--ease-out) 150ms both; }
+
+  html.motion [data-reveal] { transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out); }
+  html.motion [data-reveal]:not([data-in]) { opacity: 0; transform: translateY(12px); }
+
+  html.motion [data-stagger] > * {
+    transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 50ms);
+  }
+  html.motion [data-stagger]:not([data-in]) > * { opacity: 0; transform: translateY(16px); }
+
+  /* Bars and rules that draw from the left, in step with the stagger. */
+  html.motion [data-stagger] .grow-x {
+    transform-origin: left center;
+    transition: transform 300ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 50ms + 150ms);
+  }
+  html.motion [data-stagger]:not([data-in]) .grow-x { transform: scaleX(0); }
+
+  /* Content swapped in place (tabs, the sizer readout) crossfades. */
+  @keyframes swap-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .swap-in { animation: swap-in 200ms var(--ease-out) both; }
+}
+[data-stagger] > :nth-child(1) { --i: 0; }
+[data-stagger] > :nth-child(2) { --i: 1; }
+[data-stagger] > :nth-child(3) { --i: 2; }
+[data-stagger] > :nth-child(4) { --i: 3; }
+[data-stagger] > :nth-child(5) { --i: 4; }
+[data-stagger] > :nth-child(6) { --i: 5; }
+[data-stagger] > :nth-child(7) { --i: 6; }
+[data-stagger] > :nth-child(8) { --i: 7; }
+[data-stagger] > :nth-child(n + 9) { --i: 8; }
+
+/* ---------- Photo viewer ---------- */
+.viewer { max-width: none; max-height: none; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: transparent; }
+.viewer::backdrop { background: rgb(14 15 17 / 0.92); }
+@media (prefers-reduced-motion: no-preference) {
+  .viewer[open] .viewer-stage { animation: frame-in 200ms var(--ease-out) both; }
+  .viewer[open]::backdrop { animation: fade 200ms var(--ease-out) both; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+}
+
+/* Unit-type sketches */
+.sketch { fill: none; stroke: var(--c-ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.sketch .unit { fill: var(--c-bg); stroke: var(--c-ink); stroke-width: 2; }
+.sketch .air { stroke: var(--c-accent-ink); stroke-dasharray: 5 7; marker-end: url(#arrow); }

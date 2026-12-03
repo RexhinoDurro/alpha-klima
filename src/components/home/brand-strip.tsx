@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { brands } from "@/content/brands";
+import { MarqueeToggle } from "./marquee-toggle";
 
 function Row({ hidden = false }: { hidden?: boolean }) {
   return (
@@ -21,14 +22,15 @@ function Row({ hidden = false }: { hidden?: boolean }) {
   );
 }
 
-/** Endless strip of the brands in the showroom. Pauses on hover; static for reduced motion. */
+/** Endless strip of the brands in the showroom. Pauses on hover, focus or the pause button; static for reduced motion. */
 export function BrandStrip({ dict }: { dict: Dictionary }) {
   return (
-    <section aria-label={dict.strip.label} className="marquee overflow-hidden border-y border-line py-8 md:py-10">
+    <section aria-label={dict.strip.label} className="marquee relative overflow-hidden border-y border-line py-8 md:py-10">
       <div className="marquee-track flex w-max">
         <Row />
         <Row hidden />
       </div>
+      <MarqueeToggle pauseLabel={dict.nav.pauseBrands} playLabel={dict.nav.playBrands} />
     </section>
   );
 }

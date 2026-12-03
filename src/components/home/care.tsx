@@ -12,7 +12,7 @@ export function Care({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     <section aria-labelledby="care-title" className="section-y border-t border-line">
       <div className="page-x">
         <SectionHead id="care-title" title={t.title} sub={t.sub} />
-        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+        <div data-stagger className="mt-14 grid gap-6 lg:grid-cols-2">
           <figure className="flex flex-col">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-md)] bg-surface-2 lg:aspect-auto lg:flex-1">
               <Image src={t.photo} alt={t.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />

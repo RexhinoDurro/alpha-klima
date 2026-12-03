@@ -18,7 +18,7 @@ export function Compare({ dict }: { dict: Dictionary }) {
                 <th scope="col" className="type-h3 py-4 pl-4 text-muted sm:w-[36%]">{t.cols[1]}</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody data-stagger>
               {t.rows.map((r) => (
                 <tr key={r.label} className="grid grid-cols-2 border-b border-line align-top sm:table-row">
                   <th scope="row" className="col-span-2 pt-5 font-medium sm:py-5 sm:pr-4">{r.label}</th>

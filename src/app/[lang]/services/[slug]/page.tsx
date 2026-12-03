@@ -75,10 +75,14 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
       {/* Intro on the axis: breadcrumb, title, sentence, actions, then the real photo. */}
       <section aria-labelledby="page-title" className="pt-10 pb-20 md:pt-16 md:pb-28">
         <div className="page-x">
-          <nav aria-label="Breadcrumb" className="type-small text-center text-muted">
-            <Link href={localePath(locale, paths.services)} className="hover:text-ink hover:underline">{t.breadcrumb}</Link>
-            <span aria-hidden="true"> / </span>
-            <span className="text-ink">{svc.title[locale]}</span>
+          <nav aria-label="Breadcrumb" className="type-small text-muted">
+            <ol className="flex flex-wrap items-center justify-center gap-x-1">
+              <li><Link href={localePath(locale)} className="inline-flex min-h-11 items-center px-1 hover:text-ink hover:underline">{dict.nav.home}</Link></li>
+              <li aria-hidden="true">/</li>
+              <li><Link href={localePath(locale, paths.services)} className="inline-flex min-h-11 items-center px-1 hover:text-ink hover:underline">{t.breadcrumb}</Link></li>
+              <li aria-hidden="true">/</li>
+              <li><span aria-current="page" className="px-1 text-ink">{svc.title[locale]}</span></li>
+            </ol>
           </nav>
           <div className="mx-auto mt-8 max-w-[52rem] text-center">
             <h1 id="page-title" className="type-h1">{svc.seoTitle[locale]}</h1>

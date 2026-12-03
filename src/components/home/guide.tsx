@@ -9,7 +9,7 @@ export function Guide({ dict }: { dict: Dictionary }) {
     <section aria-labelledby="guide-title" className="section-y border-t border-line">
       <div className="page-x">
         <SectionHead id="guide-title" title={t.title} sub={t.sub} />
-        <ul className="mt-14 grid gap-6 sm:grid-cols-2">
+        <ul data-stagger className="mt-14 grid gap-6 sm:grid-cols-2">
           {t.photos.map((p) => (
             <li key={p.src} className="relative aspect-[3/2] overflow-hidden rounded-[var(--radius-md)] bg-surface-2">
               <Image src={p.src} alt={p.alt} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />

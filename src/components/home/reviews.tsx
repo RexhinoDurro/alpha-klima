@@ -43,7 +43,7 @@ export function Reviews({ locale, dict }: { locale: Locale; dict: Dictionary }) 
             <p className="type-small mt-2 text-muted">{t.sub}</p>
           </div>
         </SectionHead>
-        <ul className="mt-14 grid gap-6 md:grid-cols-3">
+        <ul data-stagger className="mt-14 grid gap-6 md:grid-cols-3">
           {picked.map((r) => (
             <ReviewCard key={r.name} r={r} source={t.source} />
           ))}

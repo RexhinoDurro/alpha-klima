@@ -15,7 +15,7 @@ export function ProductList({ locale, dict }: { locale: Locale; dict: Dictionary
     <section aria-labelledby="models-title" className="section-y border-t border-line">
       <div className="page-x">
         <SectionHead id="models-title" title={t.brandsTitle} />
-        <ul className="mt-14 grid gap-6 md:grid-cols-2">
+        <ul data-stagger className="mt-14 grid gap-6 md:grid-cols-2">
           {withPhoto.map((p) => (
             <li key={p.id} id={p.id} className="flex scroll-mt-32 flex-col rounded-[var(--radius-md)] border border-line p-3">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[calc(var(--radius-md)-6px)] bg-surface-2">

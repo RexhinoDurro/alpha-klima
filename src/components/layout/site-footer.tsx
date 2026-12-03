@@ -18,9 +18,9 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
         <div>
           <h2 className="type-label">{dict.contact.details}</h2>
           <ul className="mt-4 space-y-2 text-muted">
-            <li><a href={site.contact.phoneHref} className="hover:text-ink">{site.contact.phoneDisplay}</a></li>
-            <li><a href={whatsappLink(dict.cta.whatsappText)} className="hover:text-ink">WhatsApp</a></li>
-            <li><a href={site.google.mapsUrl} className="hover:text-ink">{site.address.street}, {site.address.city}</a></li>
+            <li><a href={site.contact.phoneHref} className="inline-flex min-h-11 items-center hover:text-ink lg:min-h-0">{site.contact.phoneDisplay}</a></li>
+            <li><a href={whatsappLink(dict.cta.whatsappText)} className="inline-flex min-h-11 items-center hover:text-ink lg:min-h-0">WhatsApp</a></li>
+            <li><a href={site.google.mapsUrl} className="inline-flex min-h-11 items-center hover:text-ink lg:min-h-0">{site.address.street}, {site.address.city}</a></li>
           </ul>
         </div>
         <div>
@@ -38,11 +38,11 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
         <div>
           <h2 className="type-label">{dict.nav.menu}</h2>
           <ul className="mt-4 space-y-2 text-muted">
-            <li><Link href={localePath(locale, paths.services)} className="hover:text-ink">{dict.nav.services}</Link></li>
-            <li><Link href={localePath(locale, paths.products)} className="hover:text-ink">{dict.nav.products}</Link></li>
-            <li><Link href={localePath(locale, paths.about)} className="hover:text-ink">{dict.nav.about}</Link></li>
-            <li><Link href={localePath(locale, paths.reviews)} className="hover:text-ink">{dict.nav.reviews}</Link></li>
-            <li><Link href={localePath(locale, paths.contact)} className="hover:text-ink">{dict.nav.contact}</Link></li>
+            <li><Link href={localePath(locale, paths.services)} className="inline-flex min-h-11 items-center hover:text-ink lg:min-h-0">{dict.nav.services}</Link></li>
+            <li><Link href={localePath(locale, paths.products)} className="inline-flex min-h-11 items-center hover:text-ink lg:min-h-0">{dict.nav.products}</Link></li>
+            <li><Link href={localePath(locale, paths.about)} className="inline-flex min-h-11 items-center hover:text-ink lg:min-h-0">{dict.nav.about}</Link></li>
+            <li><Link href={localePath(locale, paths.reviews)} className="inline-flex min-h-11 items-center hover:text-ink lg:min-h-0">{dict.nav.reviews}</Link></li>
+            <li><Link href={localePath(locale, paths.contact)} className="inline-flex min-h-11 items-center hover:text-ink lg:min-h-0">{dict.nav.contact}</Link></li>
           </ul>
         </div>
       </div>
@@ -50,7 +50,7 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
         <div className="page-x type-small flex flex-col gap-2 py-5 text-muted sm:flex-row sm:justify-between">
           <p>© {year} {site.name}. {dict.footer.rights}{site.registration ? ` NIPT ${site.registration}` : ""}</p>
           <p className="sm:text-center">{dict.footer.note}</p>
-          <Link href={localePath(locale, paths.privacy)} className="hover:text-ink">{dict.footer.privacy}</Link>
+          <Link href={localePath(locale, paths.privacy)} className="inline-flex min-h-11 items-center hover:text-ink lg:min-h-0">{dict.footer.privacy}</Link>
         </div>
       </div>
     </footer>

@@ -136,3 +136,21 @@ Audit fixes: focus ring now accent-ink (gold was ~2.2:1 on white), white on phot
 ## v5 (2 Dec 2026): hero redesign
 
 The hero no longer puts a headline and two buttons over a darkened video (the most common template). The promise is set on white, the clip sits in its own frame below, and a nameplate modelled on the rating plate every unit carries overlaps the frame's lower edge. It holds the four facts people ask first: installation in 24 hours, 5-year warranty, 4.9 on Google from 52 reviews (linked), showroom on Karl Gega. Four small screw heads at its corners are the one tactile detail. The four-numbers band was removed from the home page because the plate now carries those facts, which also shortens the page.
+
+## v6 (3 Dec 2026): structure, motion, interaction, UI/UX Pro Max rules
+
+Structure: a technical-drawing frame. From 768px two hairlines run down the page at the content edges (16px outside the content column), every section opens on a full-width rule, and an 11px ink cross marks each join. It comes from installation drawings and holds every section on the same two edges.
+
+Motion (300ms, ease-out, transform and opacity only, all off under reduced motion, content visible without JS):
+- Hero: one load sequence. The video frame settles (scale .985 to 1), then the nameplate rises 24px into place.
+- Section headings fade up 12px as they enter; their grids stagger in 50ms apart.
+- Lines that mean something draw from the left: the process line, the year bars, the noise bars.
+- Swapped content crossfades in 200ms (unit-type tabs, photo viewer).
+- Header gains a soft shadow once content scrolls under it; nav links draw an underline on hover and for the current page.
+
+Interaction:
+- Unit types: a WAI-ARIA tab selector (arrow keys, Home, End) with a technical sketch per type showing where the unit goes and how the air moves.
+- Gallery: every photo opens full size in a native modal dialog with previous/next, arrow keys, Escape, and focus returned to the photo.
+- Brand strip: a pause button (WCAG 2.2.2).
+
+UI/UX Pro Max rules fixed: nav-state-active (aria-current + underline), auto-rotation-controls (strip pause), breadcrumb-web (service pages), required-indicators and error-placement (asterisks, error under each field linked with aria-describedby), contrast-data (heating bar 3.4:1), dialog-focus (mobile menu moves focus in and back), touch-target-size (menu button, text links, footer links, phone links at 44px on touch), logo link now named "Alpha Klima, Home".

@@ -19,7 +19,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
           {t.title}
         </h1>
         <p className="type-lead mx-auto mt-5 max-w-[48ch] text-muted">{t.sub}</p>
-        <div className="mt-9 hidden justify-center gap-3 sm:flex">
+        <div className="hero-actions mt-9 hidden justify-center gap-3 sm:flex">
           <a href={site.contact.phoneHref} className="btn btn-gold">
             <PhoneIcon className="size-5" />
             {dict.cta.call}
@@ -31,7 +31,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
         </div>
       </div>
 
-      <div className="mx-[var(--frame-gap)] mt-12 sm:mt-14">
+      <div className="hero-frame mx-[var(--frame-gap)] mt-12 sm:mt-14">
         <VideoFrame
           video={videos.hero}
           label={t.videoLabel}
@@ -44,7 +44,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
       </div>
 
       {/* Nameplate */}
-      <div className="page-x relative z-10 -mt-14 sm:-mt-20">
+      <div className="hero-plate page-x relative z-10 -mt-14 sm:-mt-20">
         <div className="relative mx-auto max-w-[60rem] rounded-[var(--radius-sm)] border border-ink bg-bg shadow-float">
           {[ "top-2.5 left-2.5", "top-2.5 right-2.5", "bottom-2.5 left-2.5", "bottom-2.5 right-2.5" ].map((pos) => (
             <span key={pos} aria-hidden="true" className={`absolute ${pos} size-1.5 rounded-full border border-muted`} />
@@ -60,7 +60,7 @@ export function Hero({ dict }: { dict: Dictionary }) {
                 <dd className="type-num mt-2 text-[clamp(1.5rem,1.1rem+1.3vw,2.25rem)] leading-[1.1] font-semibold [font-stretch:110%]">{it.v}</dd>
                 <dd className="type-small mt-1 text-muted">
                   {i === 2 ? (
-                    <a href={site.google.reviewsUrl} className="underline decoration-1 underline-offset-4 hover:text-ink">{it.note}</a>
+                    <a href={site.google.reviewsUrl} className="inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:text-ink">{it.note}</a>
                   ) : (
                     it.note
                   )}

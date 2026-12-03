@@ -17,7 +17,7 @@ export function Needs({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     <section aria-labelledby="needs-title" className="section-y">
       <div className="page-x">
         <SectionHead id="needs-title" title={t.title} sub={t.sub} />
-        <ul className="mt-14 grid gap-6 md:grid-cols-3">
+        <ul data-stagger className="mt-14 grid gap-6 md:grid-cols-3">
           {t.items.map((item) => (
             <li key={item.title} className="flex">
               <Link href={hrefFor(locale, item.href)} className="group flex w-full flex-col rounded-[var(--radius-md)] border border-line p-3 transition-colors hover:border-ink">

@@ -18,7 +18,7 @@ export function Noise({ dict }: { dict: Dictionary }) {
         <SectionHead id="noise-title" title={t.title} sub={t.sub} />
 
         {/* Desktop ruler */}
-        <figure className="relative mx-auto mt-16 hidden h-[29rem] max-w-[72rem] lg:block" aria-hidden="true">
+        <figure data-stagger className="relative mx-auto mt-16 hidden h-[29rem] max-w-[72rem] lg:block" aria-hidden="true">
           {t.marks.map((m, i) => (
             <div key={m.value} className="absolute flex items-start" style={{ left: pct(m.value), top: `calc(${LINE} - ${i === 1 ? "12rem" : "6rem"})`, height: i === 1 ? "12rem" : "6rem" }}>
               <span className="h-full w-px bg-accent-ink" />
@@ -47,14 +47,14 @@ export function Noise({ dict }: { dict: Dictionary }) {
         </figure>
 
         {/* Readable list for every screen; the visual ruler above is hidden from assistive tech */}
-        <ol className="mx-auto mt-12 max-w-[40rem] lg:sr-only">
+        <ol data-stagger className="mx-auto mt-12 max-w-[40rem] lg:sr-only">
           {all.map((x) => (
             <li key={`${x.kind}-${x.value}`} className="border-t border-line py-4">
               <div className="flex items-baseline gap-4">
                 <span className={`type-num w-12 shrink-0 text-2xl font-semibold ${x.kind === "unit" ? "text-accent-ink" : "text-muted"}`}>{x.value}</span>
                 <span className={x.kind === "unit" ? "" : "text-muted"}>{x.label}</span>
               </div>
-              <span className={`mt-3 block h-1.5 rounded-full ${x.kind === "unit" ? "bg-accent" : "bg-line"}`} style={{ width: pct(x.value) }} aria-hidden="true" />
+              <span className={`grow-x mt-3 block h-1.5 rounded-full ${x.kind === "unit" ? "bg-accent" : "bg-line"}`} style={{ width: pct(x.value) }} aria-hidden="true" />
             </li>
           ))}
         </ol>

@@ -28,6 +28,9 @@ const sq: Dictionary = {
     close: "Mbyll",
     skip: "Kalo te përmbajtja",
     call: "Telefono",
+    home: "Kryefaqja",
+    pauseBrands: "Ndalo shiritin e markave",
+    playBrands: "Lëviz shiritin e markave",
   },
   cta: {
     call: "Telefono 068 895 6601",
@@ -249,6 +252,9 @@ const sq: Dictionary = {
     errorFailed: "Kërkesa nuk u dërgua. Na telefononi ose na shkruani në WhatsApp.",
     orWhatsapp: "Ose dërgojeni në WhatsApp",
     privacy: "Të dhënat i përdorim vetëm për t'ju përgjigjur kësaj kërkese.",
+    required: "e detyrueshme",
+    nameError: "Shkruani emrin, të paktën 2 shkronja.",
+    phoneError: "Shkruani një numër telefoni, p.sh. 068 123 4567.",
   },
   facts: {
     title: "Alpha Klima në katër numra",
@@ -385,6 +391,8 @@ const sq: Dictionary = {
     note: "Një vit tipik; çdo ndërtesë dhe çdo verë ndryshon pak.",
     action: "Rezervo pastrimin",
   },
+  viewer: { open: "Hap foton", close: "Mbyll", prev: "Fotoja e mëparshme", next: "Fotoja tjetër", of: "nga" },
+  types: { label: "Llojet e kondicionerëve", drawing: "Skicë: ku vendoset njësia dhe si lëviz ajri" },
   footer: {
     note: "Fotot e dyqanit dhe të montimeve janë tonat. Videot dhe fotot e shënuara si ilustruese janë nga Pexels.",
     tagline: "Shitje, montim dhe servis kondicionerësh në Tiranë dhe në gjithë Shqipërinë.",

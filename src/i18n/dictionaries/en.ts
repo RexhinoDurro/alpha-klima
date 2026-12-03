@@ -26,6 +26,9 @@ const en = {
     close: "Close",
     skip: "Skip to content",
     call: "Call",
+    home: "Home",
+    pauseBrands: "Pause the brand strip",
+    playBrands: "Play the brand strip",
   },
   cta: {
     call: "Call 068 895 6601",
@@ -247,6 +250,9 @@ const en = {
     errorFailed: "The request could not be sent. Call or message us on WhatsApp instead.",
     orWhatsapp: "Or send it on WhatsApp",
     privacy: "We only use your details to reply to this request.",
+    required: "required",
+    nameError: "Enter your name, at least 2 letters.",
+    phoneError: "Enter a phone number, e.g. 068 123 4567.",
   },
   facts: {
     title: "Alpha Klima in four numbers",
@@ -383,6 +389,8 @@ const en = {
     note: "A typical year; every building and every summer is a little different.",
     action: "Book a clean",
   },
+  viewer: { open: "Open photo", close: "Close", prev: "Previous photo", next: "Next photo", of: "of" },
+  types: { label: "Types of air conditioner", drawing: "Sketch: where the unit goes and how the air moves" },
   footer: {
     note: "Shop and installation photos are our own. Videos and photos marked illustrative are from Pexels.",
     tagline: "Air conditioners sold, installed and serviced in Tirana and across Albania.",

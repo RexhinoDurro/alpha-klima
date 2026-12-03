@@ -1,3 +1,4 @@
+import { MotionRoot } from "@/components/motion/motion-root";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { notFound } from "next/navigation";
@@ -55,6 +56,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
     <html lang={localeTags[lang].html} className={archivo.variable}>
       <body className="min-h-dvh">
         <SiteHeader locale={lang} dict={dict} />
+        <MotionRoot />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
         </main>

@@ -4,7 +4,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { localePath, paths } from "@/lib/routes";
 import { SectionHead } from "@/components/ui/section-head";
 
-const TONE: Record<string, string> = { ink: "bg-ink", muted: "bg-[#b9bbbf]", accent: "bg-accent" };
+const TONE: Record<string, string> = { ink: "bg-ink", muted: "bg-[#85888e]", accent: "bg-accent" };
 
 /** A twelve-month calendar strip: cooling, heating, and the cleaning windows between them. */
 export function Year({ locale, dict }: { locale: Locale; dict: Dictionary }) {
@@ -22,7 +22,7 @@ export function Year({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               </span>
             ))}
           </div>
-          <ul>
+          <ul data-stagger>
             {t.rows.map((row) => {
               const on = (m: number) => row.months.includes(m);
               return (
@@ -36,7 +36,7 @@ export function Year({ locale, dict }: { locale: Locale; dict: Dictionary }) {
                       <span key={m} className="flex h-8 items-center">
                         {on(m) ? (
                           <span
-                            className={`h-3 w-full ${TONE[row.tone]} ${!on(m - 1) ? "ml-1 rounded-l-full" : ""} ${!on(m + 1) ? "mr-1 rounded-r-full" : ""}`}
+                            className={`grow-x h-3 w-full ${TONE[row.tone]} ${!on(m - 1) ? "ml-1 rounded-l-full" : ""} ${!on(m + 1) ? "mr-1 rounded-r-full" : ""}`}
                           />
                         ) : (
                           <span className="mx-auto h-1 w-1 rounded-full bg-line" />

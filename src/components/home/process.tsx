@@ -10,8 +10,8 @@ export function Process({ dict }: { dict: Dictionary }) {
     <section aria-labelledby="process-title" className="section-y border-t border-line">
       <div className="page-x">
         <SectionHead id="process-title" title={t.title} sub={t.sub} />
-        <ol className="relative mt-16 grid gap-y-12 md:grid-cols-4 md:gap-x-6">
-          <span aria-hidden="true" className="absolute top-[1.375rem] right-[12.5%] left-[12.5%] hidden h-px bg-line md:block" />
+        <ol data-stagger className="relative mt-16 grid gap-y-12 md:grid-cols-4 md:gap-x-6">
+          <span aria-hidden="true" className="grow-x absolute top-[1.375rem] right-[12.5%] left-[12.5%] hidden h-px bg-ink md:block" />
           {t.steps.map((step, i) => (
             <li key={step.title} className="relative text-center">
               <span className="type-num mx-auto grid size-11 place-items-center rounded-full border border-ink bg-bg text-lg font-semibold">{i + 1}</span>

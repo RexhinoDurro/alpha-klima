@@ -13,7 +13,7 @@ export function ServiceCards({ locale, dict, withHeading = true }: { locale: Loc
     <section id="sherbimet" aria-labelledby={withHeading ? "services-title" : undefined} aria-label={withHeading ? undefined : s.title} className="section-y border-t border-line">
       <div className="page-x">
         {withHeading && <SectionHead id="services-title" title={s.title} sub={s.sub} />}
-        <ul className={`flex flex-wrap justify-center gap-6 ${withHeading ? "mt-14" : ""}`}>
+        <ul data-stagger className={`flex flex-wrap justify-center gap-6 ${withHeading ? "mt-14" : ""}`}>
           {services.map((svc) => (
             <li key={svc.slug} className="flex w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]">
               <Link href={localePath(locale, paths.service(svc.slug))} className="group flex w-full flex-col rounded-[var(--radius-md)] border border-line p-3 transition-colors hover:border-ink">

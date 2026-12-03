@@ -12,7 +12,7 @@ export function Instagram({ dict }: { dict: Dictionary }) {
     <section aria-labelledby="instagram-title" className="section-y border-t border-line">
       <div className="page-x">
         <SectionHead id="instagram-title" title={t.title} sub={t.sub} />
-        <ul className="mt-14 grid grid-cols-3 gap-3 sm:gap-6">
+        <ul data-stagger className="mt-14 grid grid-cols-3 gap-3 sm:gap-6">
           {t.photos.map((p) => (
             <li key={p.src} className="relative aspect-square overflow-hidden rounded-[var(--radius-md)] bg-surface-2">
               <Image src={p.src} alt={p.alt} fill sizes="33vw" className="object-cover" />

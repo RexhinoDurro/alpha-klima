@@ -10,7 +10,7 @@ export function Why({ dict }: { dict: Dictionary }) {
     <section aria-labelledby="why-title" className="section-y border-t border-line">
       <div className="page-x">
         <SectionHead id="why-title" title={t.title} />
-        <ul className="mt-14 grid gap-x-6 gap-y-12 md:grid-cols-3">
+        <ul data-stagger className="mt-14 grid gap-x-6 gap-y-12 md:grid-cols-3">
           {t.items.map((item) => (
             <li key={item.title}>
               {item.proof.kind === "photo" ? (

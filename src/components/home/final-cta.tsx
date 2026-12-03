@@ -18,14 +18,14 @@ export function FinalCta({ locale, dict, source = "home" }: { locale: Locale; di
     <section id="oferta" aria-labelledby="final-cta-title" className="section-y border-t border-line">
       <div className="page-x">
         <SectionHead id="final-cta-title" title={t.title} sub={t.sub} />
-        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+        <div data-stagger className="mt-14 grid gap-6 lg:grid-cols-2">
           <ul className="flex flex-col justify-between gap-2 rounded-[var(--radius-md)] border border-line p-6 sm:p-8">
             {lines.map(({ icon: Icon, label, value, href }) => (
               <li key={label} className="flex items-start gap-4 border-b border-line py-5 last:border-b-0">
                 <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line"><Icon className="size-5" /></span>
                 <div>
                   <p className="type-small text-muted">{label}</p>
-                  {href ? <a href={href} className="text-lg font-semibold hover:underline">{value}</a> : <p className="text-lg font-semibold">{value}</p>}
+                  {href ? <a href={href} className="inline-flex min-h-11 items-center text-lg font-semibold hover:underline">{value}</a> : <p className="text-lg font-semibold">{value}</p>}
                 </div>
               </li>
             ))}
