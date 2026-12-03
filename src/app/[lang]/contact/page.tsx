@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import { PageHero } from "@/components/home/page-hero";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/metadata";
-import { paths } from "@/lib/routes";
+import { localePath, paths } from "@/lib/routes";
 import { businessSchema } from "@/lib/schema";
-import { site } from "@/content/site";
+import { site, whatsappLink } from "@/content/site";
 import { JsonLd } from "@/components/ui/json-ld";
-import { PageIntro } from "@/components/home/page-intro";
 import { FinalCta } from "@/components/home/final-cta";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,7 +20,7 @@ export default async function ContactPage() {
   return (
     <>
       <JsonLd data={businessSchema(locale, dict)} />
-      <PageIntro title={dict.contact.title} sub={dict.contact.sub} />
+      <PageHero dict={dict} title={dict.heroes.contact.title} sub={dict.heroes.contact.sub} crumbs={[{ label: dict.nav.home, href: localePath(locale) }, { label: dict.nav.contact }]} media={{ photo: "/photos/stock/outdoor-white-wall.webp", alt: dict.heroes.contact.alt, position: "center 60%" }} plate={dict.heroes.contact.plate.map((it, i) => ({ ...it, href: [site.contact.phoneHref, whatsappLink(dict.cta.whatsappText), site.google.mapsUrl, site.google.reviewsUrl][i] }))} />
       <FinalCta locale={locale} dict={dict} source="contact" />
       <section aria-label={dict.contact.mapTitle} className="page-x pb-20">
         <iframe

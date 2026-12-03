@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import { PageHero } from "@/components/home/page-hero";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/metadata";
-import { paths } from "@/lib/routes";
+import { localePath, paths } from "@/lib/routes";
 import { site } from "@/content/site";
 import { reviews } from "@/content/reviews";
-import { SectionHead } from "@/components/ui/section-head";
-import { ReviewCard, Stars } from "@/components/home/reviews";
+import { ReviewCard } from "@/components/home/reviews";
 import { FinalCta } from "@/components/home/final-cta";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,18 +20,14 @@ export default async function ReviewsPage() {
   const t = dict.reviews;
   return (
     <>
-      <section aria-labelledby="page-title" className="pt-14 pb-14 md:pt-24 md:pb-20">
-        <div className="page-x">
-          <SectionHead id="page-title" as="h1" title={t.title} sub={t.pageSub}>
-            <div className="mt-10 flex flex-col items-center">
-              <span className="type-num text-[clamp(4rem,2.5rem+5vw,7rem)] leading-none font-semibold tracking-[-0.02em] [font-stretch:118%]">{site.google.rating}</span>
-              <span className="mt-4"><Stars size="size-6" /></span>
-              <p className="mt-3 text-muted">{t.sub}</p>
-              <a href={site.google.reviewsUrl} className="btn btn-line mt-7">{t.all}</a>
-            </div>
-          </SectionHead>
-        </div>
-      </section>
+      <PageHero
+        dict={dict}
+        title={dict.heroes.reviews.title}
+        sub={dict.heroes.reviews.sub}
+        crumbs={[{ label: dict.nav.home, href: localePath(locale) }, { label: dict.nav.reviews }]}
+        media={{ video: "places", alt: dict.heroes.reviews.alt }}
+        plate={dict.heroes.reviews.plate.map((it, i) => ({ ...it, href: i === 3 ? site.google.reviewsUrl : undefined }))}
+      />
       <section aria-label={t.title} className="section-y border-t border-line">
         <ul className="page-x grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {reviews.map((r) => (

@@ -65,7 +65,7 @@ export function GalleryGrid({ photos, labels }: { photos: Photo[]; labels: Label
       >
         <div className="viewer-stage pointer-events-none flex h-full flex-col items-center justify-center gap-4 p-4 sm:p-10">
           <div className="pointer-events-auto relative aspect-[4/3] max-h-[76vh] w-full max-w-[min(92vw,calc(76vh*4/3))]">
-            <Image key={p.src} src={p.src} alt={p.caption} fill sizes="92vw" className="swap-in rounded-[var(--radius-md)] object-contain" />
+            <Image key={p.src} src={p.src} alt={p.caption} fill sizes="92vw" loading="eager" className="swap-in rounded-[var(--radius-md)] object-contain" />
           </div>
           <p className="pointer-events-auto text-center text-white">
             {p.caption} <span className="text-white/70">({index + 1} {labels.of} {photos.length})</span>

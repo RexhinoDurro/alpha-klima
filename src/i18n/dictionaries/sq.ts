@@ -393,6 +393,69 @@ const sq: Dictionary = {
   },
   viewer: { open: "Hap foton", close: "Mbyll", prev: "Fotoja e mëparshme", next: "Fotoja tjetër", of: "nga" },
   types: { label: "Llojet e kondicionerëve", drawing: "Skicë: ku vendoset njësia dhe si lëviz ajri" },
+  heroes: {
+    services: {
+      title: "Nga kutia te dhoma e freskët, i njëjti ekip.",
+      sub: "Shitje, montim, pastrim, gaz, riparim, multi-split dhe sisteme për biznese. Një numër telefoni për të gjitha.",
+      alt: "Zyrë moderne e ftohur nga një kondicioner kasetë në tavan",
+      plate: [
+        { k: "Shërbime", v: "5", note: "nga shitja te riparimi" },
+        { k: "Montim", v: "24 orë", note: "nga porosia" },
+        { k: "Garanci", v: "5 vjet", note: "për çdo montim" },
+        { k: "Zona", v: "Shqipëri", note: "nisemi nga Tirana" },
+      ],
+    },
+    products: {
+      title: "Tre marka, çdo madhësi dhome, të ndezura në mur.",
+      sub: "Mitsubishi Electric, Hisense dhe Bruno. Ejani t'i krahasoni nga afër: ngjyrën, zhurmën dhe ajrin.",
+      alt: "Dhomë gjumi me një njësi të zezë kondicioneri mbi shtrat",
+      plate: [
+        { k: "Marka", v: "3", note: "Mitsubishi, Hisense, Bruno" },
+        { k: "Fuqi", v: "9k–24k", note: "BTU për një dhomë" },
+        { k: "Më i qeti", v: "19 dB", note: "Mitsubishi LN" },
+        { k: "Garanci", v: "5 vjet", note: "për çdo montim" },
+      ],
+    },
+    about: {
+      title: "Ejani t'i dëgjoni. Ose më saktë, mos i dëgjoni.",
+      sub: "Në Rrugën Karl Gega kondicionerët janë në mur dhe të ndezur. Krahasoni zhurmën, ngjyrën dhe ajrin para se të blini.",
+      alt: "Dyqani Alpha Klima në Rrugën Karl Gega, Tiranë",
+      plate: [
+        { k: "Adresa", v: "Karl Gega", note: "Hap në Google Maps" },
+        { k: "Telefon", v: "068 895 6601", note: "Telefononi" },
+        { k: "Google", v: "4.9", note: "52 vlerësime" },
+        { k: "Në mur", v: "3 marka", note: "të ndezura" },
+      ],
+    },
+    reviews: {
+      title: "52 klientë. Mesatarja 4.9.",
+      sub: "Vlerësime nga Google, me emrin e klientit. Lexoni çfarë thonë për montimin, ekipin dhe shërbimin pas shitjes.",
+      alt: "Sallon i ndriçuar me kondicioner në mur",
+      plate: [
+        { k: "Mesatarja", v: "4.9", note: "nga 5" },
+        { k: "Vlerësime", v: "52", note: "në Google" },
+        { k: "Në këtë faqe", v: "12", note: "të zgjedhura" },
+        { k: "Burimi", v: "Google", note: "Lexoni të gjitha" },
+      ],
+    },
+    contact: {
+      title: "Telefononi sot. Montojmë brenda 24 orësh.",
+      sub: "Na shkruani në WhatsApp me madhësinë e dhomës, ose ejani në showroom. Ju përgjigjemi shpejt.",
+      alt: "Njësi e jashtme kondicioneri në një mur të bardhë nën qiell blu",
+      plate: [
+        { k: "Telefon", v: "068 895 6601", note: "Telefononi" },
+        { k: "WhatsApp", v: "Shkruani", note: "Hap bisedën" },
+        { k: "Showroom", v: "Karl Gega", note: "Hap në Google Maps" },
+        { k: "Google", v: "4.9", note: "52 vlerësime" },
+      ],
+    },
+    service: [
+      { k: "Montim", v: "24 orë", note: "nga porosia" },
+      { k: "Garanci", v: "5 vjet", note: "për çdo montim" },
+      { k: "Google", v: "4.9", note: "52 vlerësime" },
+      { k: "Zona", v: "Shqipëri", note: "nisemi nga Tirana" },
+    ],
+  },
   footer: {
     note: "Fotot e dyqanit dhe të montimeve janë tonat. Videot dhe fotot e shënuara si ilustruese janë nga Pexels.",
     tagline: "Shitje, montim dhe servis kondicionerësh në Tiranë dhe në gjithë Shqipërinë.",

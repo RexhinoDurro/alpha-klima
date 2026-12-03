@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
+import { PageHero } from "@/components/home/page-hero";
 import Image from "next/image";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/metadata";
-import { paths } from "@/lib/routes";
+import { localePath, paths } from "@/lib/routes";
 import { businessSchema } from "@/lib/schema";
 import { site } from "@/content/site";
 import { realPhotos } from "@/content/media";
 import { JsonLd } from "@/components/ui/json-ld";
 import { SectionHead } from "@/components/ui/section-head";
-import { PageIntro } from "@/components/home/page-intro";
 import { Reviews } from "@/components/home/reviews";
 import { Gallery } from "@/components/home/gallery";
 import { Visit } from "@/components/home/visit";
@@ -29,7 +29,7 @@ export default async function AboutPage() {
   return (
     <>
       <JsonLd data={businessSchema(locale, dict)} />
-      <PageIntro title={t.title} sub={t.sub} />
+      <PageHero dict={dict} title={dict.heroes.about.title} sub={dict.heroes.about.sub} crumbs={[{ label: dict.nav.home, href: localePath(locale) }, { label: dict.nav.about }]} media={{ photo: "/photos/shop-front-dusk.webp", alt: dict.heroes.about.alt, position: "center 42%" }} plate={dict.heroes.about.plate.map((it, i) => ({ ...it, href: [site.google.mapsUrl, site.contact.phoneHref, site.google.reviewsUrl, undefined][i] }))} />
 
       <section aria-label={t.galleryTitle} className="pb-20 md:pb-28">
         <ul className="page-x grid gap-6 md:grid-cols-3">

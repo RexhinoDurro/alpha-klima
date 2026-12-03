@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import { PageHero } from "@/components/home/page-hero";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/metadata";
-import { paths } from "@/lib/routes";
-import { PageIntro } from "@/components/home/page-intro";
+import { localePath, paths } from "@/lib/routes";
 import { ServiceCards } from "@/components/home/service-cards";
 import { UnitTypes } from "@/components/home/unit-types";
 import { Process } from "@/components/home/process";
@@ -23,7 +23,7 @@ export default async function ServicesPage() {
   const dict = await getDictionary(locale);
   return (
     <>
-      <PageIntro title={dict.meta.pageTitles.services} sub={dict.services.sub} />
+      <PageHero dict={dict} title={dict.heroes.services.title} sub={dict.heroes.services.sub} crumbs={[{ label: dict.nav.home, href: localePath(locale) }, { label: dict.nav.services }]} media={{ video: "commercial", alt: dict.heroes.services.alt }} plate={dict.heroes.services.plate} />
       <ServiceCards locale={locale} dict={dict} withHeading={false} />
       <UnitTypes locale={locale} dict={dict} />
       <Install dict={dict} />

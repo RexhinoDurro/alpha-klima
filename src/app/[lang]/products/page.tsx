@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import { PageHero } from "@/components/home/page-hero";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/metadata";
-import { paths } from "@/lib/routes";
-import { PageIntro } from "@/components/home/page-intro";
+import { localePath, paths } from "@/lib/routes";
 import { ProductList } from "@/components/home/product-list";
 import { LnFinish } from "@/components/home/ln-finish";
 import { UnitTypes } from "@/components/home/unit-types";
@@ -25,7 +25,7 @@ export default async function ProductsPage() {
   const dict = await getDictionary(locale);
   return (
     <>
-      <PageIntro title={dict.pages.products.title} sub={dict.pages.products.sub} />
+      <PageHero dict={dict} title={dict.heroes.products.title} sub={dict.heroes.products.sub} crumbs={[{ label: dict.nav.home, href: localePath(locale) }, { label: dict.nav.products }]} media={{ photo: "/photos/stock/bedroom-dark-unit.webp", alt: dict.heroes.products.alt, position: "center 35%" }} plate={dict.heroes.products.plate} />
       <ProductList locale={locale} dict={dict} />
       <Sizer locale={locale} dict={dict} />
       <Compare dict={dict} />

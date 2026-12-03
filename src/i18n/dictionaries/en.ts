@@ -391,6 +391,69 @@ const en = {
   },
   viewer: { open: "Open photo", close: "Close", prev: "Previous photo", next: "Next photo", of: "of" },
   types: { label: "Types of air conditioner", drawing: "Sketch: where the unit goes and how the air moves" },
+  heroes: {
+    services: {
+      title: "From the box to a cool room, one team does it all.",
+      sub: "Sales, installation, cleaning, gas, repairs, multi-split and systems for businesses. One phone number for all of it.",
+      alt: "A modern office cooled by a ceiling cassette air conditioner",
+      plate: [
+        { k: "Services", v: "5", note: "from sale to repair" },
+        { k: "Installation", v: "24 h", note: "from your order" },
+        { k: "Warranty", v: "5 yrs", note: "on every install" },
+        { k: "Area", v: "Albania", note: "from Tirana" },
+      ],
+    },
+    products: {
+      title: "Three brands, every room size, switched on on the wall.",
+      sub: "Mitsubishi Electric, Hisense and Bruno. Come and compare them up close: colour, noise and airflow.",
+      alt: "A bedroom with a black air conditioner above the bed",
+      plate: [
+        { k: "Brands", v: "3", note: "Mitsubishi, Hisense, Bruno" },
+        { k: "Power", v: "9k–24k", note: "BTU per room" },
+        { k: "Quietest", v: "19 dB", note: "Mitsubishi LN" },
+        { k: "Warranty", v: "5 yrs", note: "on every install" },
+      ],
+    },
+    about: {
+      title: "Come and hear them. Or rather, hear nothing.",
+      sub: "On Rruga Karl Gega the units are on the wall and switched on. Compare the noise, colour and airflow before you buy.",
+      alt: "The Alpha Klima shop on Rruga Karl Gega, Tirana",
+      plate: [
+        { k: "Address", v: "Karl Gega", note: "Open in Google Maps" },
+        { k: "Phone", v: "068 895 6601", note: "Call" },
+        { k: "Google", v: "4.9", note: "52 reviews" },
+        { k: "On the wall", v: "3 brands", note: "switched on" },
+      ],
+    },
+    reviews: {
+      title: "52 customers. An average of 4.9.",
+      sub: "Reviews from Google, with each customer's name. Read what they say about the installation, the team and the after-sales service.",
+      alt: "A bright living room with a wall-mounted air conditioner",
+      plate: [
+        { k: "Average", v: "4.9", note: "out of 5" },
+        { k: "Reviews", v: "52", note: "on Google" },
+        { k: "On this page", v: "12", note: "selected" },
+        { k: "Source", v: "Google", note: "Read them all" },
+      ],
+    },
+    contact: {
+      title: "Call today. Installed within 24 hours.",
+      sub: "Send us your room size on WhatsApp, or come to the showroom. We answer fast.",
+      alt: "An outdoor air-conditioning unit on a white wall under a blue sky",
+      plate: [
+        { k: "Phone", v: "068 895 6601", note: "Call" },
+        { k: "WhatsApp", v: "Message", note: "Open the chat" },
+        { k: "Showroom", v: "Karl Gega", note: "Open in Google Maps" },
+        { k: "Google", v: "4.9", note: "52 reviews" },
+      ],
+    },
+    service: [
+      { k: "Installation", v: "24 h", note: "from your order" },
+      { k: "Warranty", v: "5 yrs", note: "on every install" },
+      { k: "Google", v: "4.9", note: "52 reviews" },
+      { k: "Area", v: "Albania", note: "from Tirana" },
+    ],
+  },
   footer: {
     note: "Shop and installation photos are our own. Videos and photos marked illustrative are from Pexels.",
     tagline: "Air conditioners sold, installed and serviced in Tirana and across Albania.",

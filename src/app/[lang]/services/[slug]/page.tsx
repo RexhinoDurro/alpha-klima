@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHero } from "@/components/home/page-hero";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -72,37 +73,28 @@ export default async function ServicePage({ params }: PageProps<"/[lang]/service
         }}
       />
 
-      {/* Intro on the axis: breadcrumb, title, sentence, actions, then the real photo. */}
-      <section aria-labelledby="page-title" className="pt-10 pb-20 md:pt-16 md:pb-28">
-        <div className="page-x">
-          <nav aria-label="Breadcrumb" className="type-small text-muted">
-            <ol className="flex flex-wrap items-center justify-center gap-x-1">
-              <li><Link href={localePath(locale)} className="inline-flex min-h-11 items-center px-1 hover:text-ink hover:underline">{dict.nav.home}</Link></li>
-              <li aria-hidden="true">/</li>
-              <li><Link href={localePath(locale, paths.services)} className="inline-flex min-h-11 items-center px-1 hover:text-ink hover:underline">{t.breadcrumb}</Link></li>
-              <li aria-hidden="true">/</li>
-              <li><span aria-current="page" className="px-1 text-ink">{svc.title[locale]}</span></li>
-            </ol>
-          </nav>
-          <div className="mx-auto mt-8 max-w-[52rem] text-center">
-            <h1 id="page-title" className="type-h1">{svc.seoTitle[locale]}</h1>
-            <p className="type-lead mx-auto mt-6 max-w-[56ch] text-muted">{svc.intro[locale]}</p>
-            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-              <a href={site.contact.phoneHref} className="btn btn-gold">
-                <PhoneIcon className="size-5" />
-                {dict.cta.call}
-              </a>
-              <a href={whatsappLink(`${dict.cta.whatsappText} (${svc.title[locale]})`)} className="btn btn-line">
-                <WhatsAppIcon className="size-5" />
-                WhatsApp
-              </a>
-            </div>
-          </div>
-          <div className="relative mx-auto mt-14 aspect-[4/3] max-w-[64rem] overflow-hidden rounded-[var(--radius-md)] bg-surface-2 sm:aspect-[16/9]">
-            <Image src={svc.photo} alt={svc.photoAlt[locale]} fill priority sizes="(min-width: 1024px) 64rem, 100vw" className="object-cover" />
-          </div>
-        </div>
-      </section>
+      {/* Opening: the service's clip (or its photo) behind the title, nameplate below. */}
+      <PageHero
+        dict={dict}
+        title={svc.seoTitle[locale]}
+        sub={svc.intro[locale]}
+        crumbs={[
+          { label: dict.nav.home, href: localePath(locale) },
+          { label: t.breadcrumb, href: localePath(locale, paths.services) },
+          { label: svc.title[locale] },
+        ]}
+        media={{ video: svc.video, photo: svc.photo, alt: svc.photoAlt[locale] }}
+        plate={dict.heroes.service.map((it, i) => ({ ...it, href: i === 2 ? site.google.reviewsUrl : undefined }))}
+      >
+        <a href={site.contact.phoneHref} className="btn btn-gold">
+          <PhoneIcon className="size-5" />
+          {dict.cta.call}
+        </a>
+        <a href={whatsappLink(`${dict.cta.whatsappText} (${svc.title[locale]})`)} className="btn btn-on-media">
+          <WhatsAppIcon className="size-5" />
+          WhatsApp
+        </a>
+      </PageHero>
 
       {/* What is included and when you need it: two equal columns. */}
       <section aria-labelledby="includes-title" className="section-y border-t border-line">

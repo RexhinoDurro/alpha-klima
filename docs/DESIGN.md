@@ -154,3 +154,16 @@ Interaction:
 - Brand strip: a pause button (WCAG 2.2.2).
 
 UI/UX Pro Max rules fixed: nav-state-active (aria-current + underline), auto-rotation-controls (strip pause), breadcrumb-web (service pages), required-indicators and error-placement (asterisks, error under each field linked with aria-describedby), contrast-data (heating bar 3.4:1), dialog-focus (mobile menu moves focus in and back), touch-target-size (menu button, text links, footer links, phone links at 44px on touch), logo link now named "Alpha Klima, Home".
+
+## v7 (3 Dec 2026): page openings
+
+Every inner page opens with PageHero, one family with the home hero: a framed band of video or photo (82svh, 560 to 780px), the headline set low on a dark gradient (white text, contrast held by the gradient), a breadcrumb above it, and the nameplate overlapping the band's lower edge with the four facts that page answers first. Nameplate values that link (phone, WhatsApp, Maps, Google reviews) are whole-cell links.
+
+| Page | Media | Headline (sq) |
+| --- | --- | --- |
+| Services | office cassette video | Nga kutia te dhoma e freskët, i njëjti ekip. |
+| Products | stock bedroom with a black unit | Tre marka, çdo madhësi dhome, të ndezura në mur. |
+| Showroom | own photo, shop at dusk | Ejani t'i dëgjoni. Ose më saktë, mos i dëgjoni. |
+| Reviews | living-room video | 52 klientë. Mesatarja 4.9. |
+| Contact | stock outdoor unit on a white wall | Telefononi sot. Montojmë brenda 24 orësh. |
+| Service pages | the service's own clip, or its photo | the service's SEO title, plus call and WhatsApp |
