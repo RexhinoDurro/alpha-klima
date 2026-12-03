@@ -18,7 +18,7 @@ export function Noise({ dict }: { dict: Dictionary }) {
         <SectionHead id="noise-title" title={t.title} sub={t.sub} />
 
         {/* Desktop ruler */}
-        <figure className="relative mx-auto mt-16 hidden h-[29rem] max-w-[72rem] md:block" aria-hidden="true">
+        <figure className="relative mx-auto mt-16 hidden h-[29rem] max-w-[72rem] lg:block" aria-hidden="true">
           {t.marks.map((m, i) => (
             <div key={m.value} className="absolute flex items-start" style={{ left: pct(m.value), top: `calc(${LINE} - ${i === 1 ? "12rem" : "6rem"})`, height: i === 1 ? "12rem" : "6rem" }}>
               <span className="h-full w-px bg-accent-ink" />
@@ -47,7 +47,7 @@ export function Noise({ dict }: { dict: Dictionary }) {
         </figure>
 
         {/* Readable list for every screen; the visual ruler above is hidden from assistive tech */}
-        <ol className="mx-auto mt-12 max-w-[40rem] md:sr-only">
+        <ol className="mx-auto mt-12 max-w-[40rem] lg:sr-only">
           {all.map((x) => (
             <li key={`${x.kind}-${x.value}`} className="border-t border-line py-4">
               <div className="flex items-baseline gap-4">
